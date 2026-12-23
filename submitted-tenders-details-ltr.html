@@ -10,12 +10,13 @@
     content="We provide an intelligent environment for managing tenders, from search to submission. Our goal is to support your growth by easing access to opportunities and enhancing your competitiveness." />
 
   <!-- Bootstrap 5 LTR CSS -->
-  <link href="assets/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
   <!-- DataTables CSS -->
-  <link href="assets/css/dataTables.bootstrap5.min.css" rel="stylesheet" />
-  <link href="assets/css/responsive.bootstrap5.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/datatables.net-bs5@1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/datatables.net-responsive-bs5@2.5.0/css/responsive.bootstrap5.min.css" rel="stylesheet" />
   <!-- Custom CSS -->
   <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/buttons.css" />
 </head>
 
 <body>
@@ -178,7 +179,7 @@
               </div>
             </div>
             <a href="notifications-ltr.html"
-              class="d-block p-10 fz-14 fw-medium w-100 rounded-12 btn-primary text-center">
+              class="t-btn t-btn--primary t-btn--block">
               View all notifications
             </a>
           </div>
@@ -206,10 +207,10 @@
           </div>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn-main btn-primary-outline" data-bs-dismiss="modal">
+          <button type="button" class="t-btn t-btn--secondary t-btn--block" data-bs-dismiss="modal">
             Cancel
           </button>
-          <button type="button" class="btn-main btn-primary">
+          <button type="button" class="t-btn t-btn--primary t-btn--block">
             Submit
           </button>
         </div>
@@ -373,26 +374,11 @@
             </ul>
           </div>
           <a href="support-ltr.html" class="nav-link">
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path
-                d="M18.3083 15.2751C18.3083 15.5751 18.2416 15.8834 18.1 16.1834C17.9583 16.4834 17.775 16.7667 17.5333 17.0334C17.125 17.4834 16.675 17.8084 16.1666 18.0168C15.6666 18.2251 15.125 18.3334 14.5416 18.3334C13.6916 18.3334 12.7833 18.1334 11.825 17.7251C10.8666 17.3167 9.90829 16.7667 8.95829 16.0751C7.99996 15.3751 7.09163 14.6001 6.22496 13.7417C5.36663 12.8751 4.59163 11.9667 3.89996 11.0167C3.21663 10.0667 2.66663 9.11675 2.26663 8.17508C1.86663 7.22508 1.66663 6.31675 1.66663 5.45008C1.66663 4.88341 1.76663 4.34175 1.96663 3.84175C2.16663 3.33341 2.48329 2.86675 2.92496 2.45008C3.45829 1.92508 4.04163 1.66675 4.65829 1.66675C4.89163 1.66675 5.12496 1.71675 5.33329 1.81675C5.54996 1.91675 5.74163 2.06675 5.89163 2.28341L7.82496 5.00841C7.97496 5.21675 8.08329 5.40841 8.15829 5.59175C8.23329 5.76675 8.27496 5.94175 8.27496 6.10008C8.27496 6.30008 8.21663 6.50008 8.09996 6.69175C7.99163 6.88341 7.83329 7.08341 7.63329 7.28341L6.99996 7.94175C6.90829 8.03341 6.86663 8.14175 6.86663 8.27508C6.86663 8.34175 6.87496 8.40008 6.89163 8.46675C6.91663 8.53341 6.94163 8.58341 6.95829 8.63341C7.10829 8.90841 7.36663 9.26675 7.73329 9.70008C8.10829 10.1334 8.50829 10.5751 8.94163 11.0167C9.39163 11.4584 9.82496 11.8667 10.2666 12.2417C10.7 12.6084 11.0583 12.8584 11.3416 13.0084C11.3833 13.0251 11.4333 13.0501 11.4916 13.0751C11.5583 13.1001 11.625 13.1084 11.7 13.1084C11.8416 13.1084 11.95 13.0584 12.0416 12.9667L12.675 12.3417C12.8833 12.1334 13.0833 11.9751 13.275 11.8751C13.4666 11.7584 13.6583 11.7001 13.8666 11.7001C14.025 11.7001 14.1916 11.7334 14.375 11.8084C14.5583 11.8834 14.75 11.9917 14.9583 12.1334L17.7166 14.0917C17.9333 14.2417 18.0833 14.4167 18.175 14.6251C18.2583 14.8334 18.3083 15.0417 18.3083 15.2751Z"
-                fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" />
-              <path opacity="0.4"
-                d="M15.4167 7.49992C15.4167 6.99992 15.025 6.23325 14.4417 5.60825C13.9083 5.03325 13.2 4.58325 12.5 4.58325"
-                stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-              <path opacity="0.4" d="M18.3333 7.50008C18.3333 4.27508 15.725 1.66675 12.5 1.66675" stroke="currentColor"
-                stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path opacity="0.4" d="M5 18v-5.5C5 8.4 8.1 5 12 5s7 3.4 7 7.5V18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /><path d="M5 13.5h1c1.1 0 2 .9 2 2V18c0 1.1-.9 2-2 2H5c-.6 0-1-.4-1-1v-4.5c0-.6.4-1 1-1Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /><path d="M19 13.5h-1c-1.1 0-2 .9-2 2V18c0 1.1.9 2 2 2h1c.6 0 1-.4 1-1v-4.5c0-.6-.4-1-1-1Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
 
             <span>Support</span>
           </a>
-          <a href="upgrade-ltr.html" class="btn-primary-shadowed">
-            <div class="btn-shadow-top"></div>
-            <div class="btn-shadow-bottom"></div>
-            <img src="images/programming-arrow.svg" alt="upgrading" />
-            Upgrade Account
-            </button>
-          </a>
+          <a href="upgrade-ltr.html" class="t-btn t-btn--upgrade t-btn--sm"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><g opacity="0.4"><path d="M15.8333 13.3333V5.41667C15.8333 4.5 15.0833 3.75 14.1666 3.75H10.4166" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.5 1.66675L10 3.75008L12.5 5.83341" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g><path opacity="0.4" d="M4.16663 7.5V13.3333" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.37496 7.08342C5.87073 7.08342 7.08329 5.87085 7.08329 4.37508C7.08329 2.87931 5.87073 1.66675 4.37496 1.66675C2.87919 1.66675 1.66663 2.87931 1.66663 4.37508C1.66663 5.87085 2.87919 7.08342 4.37496 7.08342Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.16663 18.3333C5.54734 18.3333 6.66663 17.214 6.66663 15.8333C6.66663 14.4525 5.54734 13.3333 4.16663 13.3333C2.78591 13.3333 1.66663 14.4525 1.66663 15.8333C1.66663 17.214 2.78591 18.3333 4.16663 18.3333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.8334 18.3333C17.2141 18.3333 18.3334 17.214 18.3334 15.8333C18.3334 14.4525 17.2141 13.3333 15.8334 13.3333C14.4527 13.3333 13.3334 14.4525 13.3334 15.8333C13.3334 17.214 14.4527 18.3333 15.8334 18.3333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Upgrade Account</a>
         </div>
       </div>
   </nav>
@@ -461,19 +447,7 @@
           </ul>
         </div>
         <a href="nominated-tenders-ltr.html" class="nav-link">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-            <path
-              d="M14.6673 8.66732V6.00065C14.6673 2.66732 13.334 1.33398 10.0007 1.33398H6.00065C2.66732 1.33398 1.33398 2.66732 1.33398 6.00065V10.0007C1.33398 13.334 2.66732 14.6673 6.00065 14.6673H8.66732"
-              stroke="#6F6F6F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-            <path opacity="0.4" d="M10.666 12.954L11.7193 14.0007L13.9993 11.334" stroke="#292D32" stroke-width="1.5"
-              stroke-linecap="round" stroke-linejoin="round" />
-            <path opacity="0.4" d="M4.66602 7V9" stroke="#292D32" stroke-width="1.5" stroke-linecap="round"
-              stroke-linejoin="round" />
-            <path opacity="0.4" d="M8 7V9" stroke="#292D32" stroke-width="1.5" stroke-linecap="round"
-              stroke-linejoin="round" />
-            <path opacity="0.4" d="M11.334 7V9" stroke="#292D32" stroke-width="1.5" stroke-linecap="round"
-              stroke-linejoin="round" />
-          </svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M21 12a9 9 0 1 1-6.2-8.56" stroke="#6F6F6F" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M17 12a5 5 0 1 1-3.6-4.8" stroke="#6F6F6F" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" /><path d="M12 12l7-7" stroke="#6F6F6F" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" /><path d="M15.5 4.5L19 5l.5 3.5" stroke="#6F6F6F" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" /><path d="M12 12h.01" stroke="#6F6F6F" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
           <span>Nominated Tenders</span>
         </a>
         <a href="proposals-consultations-ltr.html" class="nav-link">
@@ -489,15 +463,7 @@
           <span>Proposals &amp; Consultations</span>
         </a>
         <a href="smart-proposal-generator-ltr.html" class="nav-link">
-          <svg xmlns="http://www.w3.org/2000/svg" width="17" height="16" viewBox="0 0 17 16" fill="none">
-            <path opacity="0.4"
-              d="M12.6312 6.50663V8.59995C12.6312 8.73329 12.6245 8.86662 12.6112 8.99329C12.4912 10.4066 11.6578 11.1133 10.1245 11.1133H9.91783C9.78449 11.1133 9.65783 11.1733 9.58449 11.28L8.95782 12.12C8.67782 12.4933 8.23117 12.4933 7.95117 12.12L7.3245 11.28C7.25784 11.1933 7.1045 11.1133 6.99117 11.1133H6.78451C5.11117 11.1133 4.27783 10.7 4.27783 8.60663V6.51328C4.27783 4.97995 4.98449 4.14663 6.39783 4.02663C6.52449 4.0133 6.65782 4.00663 6.79116 4.00663H10.1445C11.7912 3.99996 12.6312 4.83996 12.6312 6.50663Z"
-              stroke="#6F6F6F" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round"
-              stroke-linejoin="round" />
-            <path
-              d="M6.4445 14.6666H10.4445C13.7778 14.6666 15.1112 13.3333 15.1112 9.99992V5.99992C15.1112 2.66659 13.7778 1.33325 10.4445 1.33325H6.4445C3.11117 1.33325 1.77783 2.66659 1.77783 5.99992V9.99992C1.77783 13.3333 3.11117 14.6666 6.4445 14.6666Z"
-              stroke="#6F6F6F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M8.33333 3.33333L9.42083 6.27167C9.65 6.89 9.765 7.19917 9.98333 7.4175C10.2017 7.63583 10.5108 7.75083 11.1292 7.98L14.1667 9.16667L11.1292 10.2875C10.5108 10.5167 10.2017 10.6317 9.98333 10.85C9.765 11.0683 9.65 11.3775 9.42083 11.9958L8.33333 15L7.24583 11.9958C7.01667 11.3775 6.90167 11.0683 6.68333 10.85C6.465 10.6317 6.15583 10.5167 5.5375 10.2875L2.5 9.16667L5.5375 7.98C6.15583 7.75083 6.465 7.63583 6.68333 7.4175C6.90167 7.19917 7.01667 6.89 7.24583 6.27167L8.33333 3.33333Z" stroke="#6F6F6F" stroke-width="1.76" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M15 1.66667V5M16.6667 3.33333H13.3333M15.8333 13.3333V16.6667M17.5 15H14.1667" stroke="#6F6F6F" stroke-width="1.76" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span>Smart Proposal Generator</span>
         </a>
         <a href="tenders-results-ltr.html" class="nav-link">
@@ -524,32 +490,11 @@
           <span>Tender Results</span>
         </a>
         <a href="tenders-pricing-ltr.html" class="nav-link">
-          <svg xmlns="http://www.w3.org/2000/svg" width="17" height="16" viewBox="0 0 17 16" fill="none">
-            <path
-              d="M2.5555 13.6676C3.10884 14.2209 4.00217 14.2209 4.5555 13.6676L13.2222 5.00094C13.7755 4.4476 13.7755 3.55427 13.2222 3.00094C12.6688 2.4476 11.7755 2.4476 11.2222 3.00094L2.5555 11.6676C2.00217 12.2209 2.00217 13.1143 2.5555 13.6676Z"
-              stroke="#6F6F6F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-            <path opacity="0.4" d="M12.2289 5.99414L10.2289 3.99414" stroke="#6F6F6F" stroke-width="1.5"
-              stroke-linecap="round" stroke-linejoin="round" />
-            <path opacity="0.4"
-              d="M5.88879 1.62732L6.88879 1.33398L6.59546 2.33398L6.88879 3.33398L5.88879 3.04065L4.88879 3.33398L5.18213 2.33398L4.88879 1.33398L5.88879 1.62732Z"
-              stroke="#6F6F6F" stroke-linecap="round" stroke-linejoin="round" />
-            <path opacity="0.4"
-              d="M3.22217 5.62732L4.22217 5.33398L3.92883 6.33398L4.22217 7.33398L3.22217 7.04065L2.22217 7.33398L2.5155 6.33398L2.22217 5.33398L3.22217 5.62732Z"
-              stroke="#6F6F6F" stroke-linecap="round" stroke-linejoin="round" />
-            <path opacity="0.4"
-              d="M13.2222 8.95935L14.2222 8.66602L13.9288 9.66602L14.2222 10.666L13.2222 10.3727L12.2222 10.666L12.5155 9.66602L12.2222 8.66602L13.2222 8.95935Z"
-              stroke="#6F6F6F" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M7 21.5h10c2.5 0 3.5-1 3.5-3.5v-12c0-2.5-1-3.5-3.5-3.5H7C4.5 2.5 3.5 3.5 3.5 6v12c0 2.5 1 3.5 3.5 3.5Z" stroke="#6F6F6F" stroke-width="2.12" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M8 6.5h8c.6 0 1 .4 1 1v1.5c0 .6-.4 1-1 1H8c-.6 0-1-.4-1-1V7.5c0-.6.4-1 1-1Z" stroke="#6F6F6F" stroke-width="2.12" stroke-linecap="round" stroke-linejoin="round" /><path d="M8.2 14h.01M12 14h.01M15.8 14h.01M8.2 17.5h.01M12 17.5h.01M15.8 17.5h.01" stroke="#6F6F6F" stroke-width="3.11" stroke-linecap="round" stroke-linejoin="round" /></svg>
           <span>Tender Pricing</span>
         </a>
         <a href="tenders-management-ltr.html" class="nav-link">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-            <path
-              d="M11.5262 2.76065L11.4795 5.2873C11.4728 5.63397 11.6929 6.09398 11.9729 6.30065L13.6262 7.55396C14.6862 8.35396 14.5129 9.33397 13.2462 9.73397L11.0929 10.4073C10.7329 10.5206 10.3529 10.914 10.2595 11.2806L9.74619 13.2406C9.33952 14.7873 8.32618 14.9406 7.48618 13.5806L6.31284 11.6806C6.09951 11.334 5.59284 11.074 5.19284 11.094L2.9662 11.2073C1.37287 11.2873 0.919527 10.3673 1.95953 9.15398L3.27951 7.62063C3.52618 7.33397 3.63951 6.80064 3.52618 6.44064L2.85288 4.2873C2.45955 3.02063 3.1662 2.32064 4.4262 2.73397L6.39288 3.38064C6.72621 3.48731 7.2262 3.41397 7.5062 3.2073L9.55954 1.7273C10.6662 0.927301 11.5528 1.39398 11.5262 2.76065Z"
-              stroke="#6F6F6F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-            <path opacity="0.4" d="M14.6059 14.6665L12.5859 12.6465" stroke="#6F6F6F" stroke-width="1.5"
-              stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M21 7.5v9c0 3-1.5 5-5 5H8c-3.5 0-5-2-5-5v-9c0-3 1.5-5 5-5h8c3.5 0 5 2 5 5Z" stroke="#6F6F6F" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" /><path d="M15.5 2.5v7.3c0 .5-.6.7-.9.4l-2.250-2.100a.5.5 0 0 0-.7 0L9.400 10.200c-.3.3-.9.1-.9-.4V2.5" stroke="#6F6F6F" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M12.5 14h4.5M8.5 17.5H17" stroke="#6F6F6F" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" /></svg>
           <span>Tender Management</span>
         </a>
         <!-- More Button (Ellipsis) -->
@@ -594,7 +539,7 @@
         </svg>
         <span class="active">Details</span>
       </div>
-      <button class="outline-primary-gray bordered-40 fz-10 d-flex align-items-center gap-10">
+      <button data-video-help class="outline-primary-gray bordered-40 fz-10 d-flex align-items-center gap-10">
         <span>Video Guide</span>
         <img src="images/play-cricle.svg" alt="Video Guide">
       </button>
@@ -625,19 +570,8 @@
         <div class="d-flex align-items-center gap-12 w-100 justify-content-end" id="rejectionBadgeAndSupport"
           style="display: none !important;">
           <span class="sm-ele fz-12 bordered-8 text-nowrap badge-rejected">Rejected</span>
-          <a href="support-ltr.html" class="btn-main btn-primary fz-14 fw-medium">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-              <g clip-path="url(#clip0_10456_73202)">
-                <path
-                  d="M9.59372 8.09146L8.85237 8.28982C8.15859 8.47545 7.52388 7.84074 7.70951 7.14697L7.90787 6.40561C7.90791 6.40498 7.90795 6.40342 7.90762 6.40079C7.90692 6.39519 7.90468 6.38592 7.89895 6.37439C7.64261 5.85976 7.49868 5.27963 7.49868 4.66732C7.49868 2.55023 9.21492 0.833984 11.332 0.833984C13.4491 0.833984 15.1653 2.55023 15.1653 4.66732C15.1653 6.78441 13.4491 8.50065 11.332 8.50065C10.7197 8.50065 10.1396 8.35672 9.62494 8.10039C9.61341 8.09465 9.60415 8.09241 9.59854 8.09171C9.59592 8.09139 9.59436 8.09142 9.59372 8.09146ZM9.59372 8.09146C9.59311 8.09151 9.59277 8.09171 9.59372 8.09146ZM9.59372 8.09146L9.59438 8.09129M14.1653 4.66732C14.1653 3.10251 12.8968 1.83398 11.332 1.83398C9.76721 1.83398 8.49868 3.10251 8.49868 4.66732C8.49868 5.12146 8.60516 5.5493 8.79406 5.92856C8.90006 6.14138 8.94397 6.40214 8.87406 6.66342L8.70535 7.29398L9.33591 7.12527C9.59719 7.05536 9.85795 7.09927 10.0708 7.20527C10.45 7.39417 10.8779 7.50065 11.332 7.50065C12.8968 7.50065 14.1653 6.23212 14.1653 4.66732ZM5.79368 4.63443C5.01381 3.23702 3.12371 3.15187 2.00366 4.27192C1.40456 4.87103 0.87223 5.66764 0.836741 6.60377C0.784149 7.99106 1.14241 10.2945 3.4236 12.5757C5.70479 14.8569 8.00828 15.2152 9.39556 15.1626C10.3317 15.1271 11.1283 14.5948 11.7274 13.9957C12.8475 12.8756 12.7623 10.9855 11.3649 10.2056L10.5896 9.77297C9.67707 9.2637 8.52569 9.48072 7.77104 10.2262C7.75742 10.2362 7.68073 10.2888 7.54675 10.2954C7.3758 10.3037 6.98066 10.2428 6.36858 9.63075C5.75629 9.01847 5.6956 8.62328 5.70397 8.4524C5.71052 8.31853 5.76315 8.2419 5.77308 8.2283C6.51861 7.47365 6.73564 6.32227 6.22636 5.40972L5.79368 4.63443ZM2.71077 4.97903C3.44799 4.24181 4.52112 4.4062 4.92047 5.12176L5.35314 5.89705C5.62229 6.37932 5.53046 7.05677 5.05491 7.53232C5.00848 7.57875 4.731 7.87582 4.70517 8.4035C4.67872 8.94372 4.92133 9.59772 5.66147 10.3379C6.40137 11.0778 7.05519 11.3205 7.59533 11.2942C8.12298 11.2685 8.42034 10.9911 8.46705 10.9444C8.9426 10.4689 9.62001 10.377 10.1023 10.6462L10.8776 11.0789C11.5931 11.4782 11.7575 12.5513 11.0203 13.2886C10.5034 13.8055 9.93287 14.1663C8.20079 14.2072 6.18361 13.9215 4.1307 11.8686C2.07779 9.81572 1.79217 7.79855 1.83602 6.64165C1.85783 6.06647 2.19387 5.49592 2.71077 4.97903Z"
-                  stroke="white" stroke-width="0.5" />
-              </g>
-              <defs>
-                <clipPath id="clip0_10456_73202">
-                  <rect width="16" height="16" fill="white" />
-                </clipPath>
-              </defs>
-            </svg>
+          <a href="support-ltr.html" class="t-btn t-btn--primary">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path opacity="0.4" d="M5 18v-5.5C5 8.4 8.1 5 12 5s7 3.4 7 7.5V18" stroke="currentColor" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round" /><path d="M5 13.5h1c1.1 0 2 .9 2 2V18c0 1.1-.9 2-2 2H5c-.6 0-1-.4-1-1v-4.5c0-.6.4-1 1-1Z" stroke="currentColor" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round" /><path d="M19 13.5h-1c-1.1 0-2 .9-2 2V18c0 1.1.9 2 2 2h1c.6 0 1-.4 1-1v-4.5c0-.6-.4-1-1-1Z" stroke="currentColor" stroke-width="0.75" stroke-linecap="round" stroke-linejoin="round" /></svg>
             Contact Support
           </a>
         </div>
@@ -661,7 +595,7 @@
                 <span class="fz-14 black-text fw-medium">250739020709</span>
               </div>
               <div class="tender-actions p-sm-absolute">
-                <a href="#" class="btn-base btn-base-sm bordered-40 p-10 fz-12">
+                <a href="#" class="t-btn t-btn--strong t-btn--sm">
                   Request a quote
                 </a>
               </div>
@@ -857,11 +791,11 @@
               </p>
             </div>
             <div class="tender-footer gap-3 w-fit">
-              <a href="trsyat-tenders-ltr.html" class="btn-main outline-primary-gray fz-14 fw-medium h-41"> <svg
+              <a href="trsyat-tenders-ltr.html" class="t-btn t-btn--secondary t-btn--back"> <svg
                   xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none">
-                  <path d="M12.025 15.0586L17.0833 10.0002L12.025 4.94189" stroke="#6BAFB8" stroke-width="1.5"
+                  <path d="M12.025 15.0586L17.0833 10.0002L12.025 4.94189" stroke="currentColor" stroke-width="1.5"
                     stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" />
-                  <path opacity="0.4" d="M2.91667 10H16.9417" stroke="#6BAFB8" stroke-width="1.5" stroke-miterlimit="10"
+                  <path opacity="0.4" d="M2.91667 10H16.9417" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10"
                     stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
                 <span>Back to tenders list</span>
@@ -875,32 +809,32 @@
             <span class="fz-14 base-text">Tender voting</span>
             <!-- Voting buttons -->
             <div class="vote-buttons d-flex align-items-center gap-10">
-              <button class="bordered-40 fz-10 outline-primary-gray d-flex align-items-center gap-10">
+              <button data-video-help class="outline-primary-gray bordered-40 fz-10 d-flex align-items-center gap-10">
                 <span>12</span>
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
                   <path opacity="0.4"
                     d="M4.98669 12.2334L7.05336 13.8334C7.32003 14.1001 7.92003 14.2334 8.32003 14.2334H10.8534C11.6534 14.2334 12.52 13.6334 12.72 12.8334L14.32 7.96673C14.6534 7.03339 14.0534 6.23339 13.0534 6.23339H10.3867C9.98669 6.23339 9.65336 5.90006 9.72003 5.43339L10.0534 3.30006C10.1867 2.70006 9.78669 2.03339 9.18669 1.83339C8.65336 1.63339 7.98669 1.90006 7.72003 2.30006L4.98669 6.36673"
-                    stroke="#6BAFB8" stroke-width="1.5" stroke-miterlimit="10" />
+                    stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" />
                   <path
                     d="M1.58667 12.2333V5.70002C1.58667 4.76668 1.98667 4.43335 2.92 4.43335H3.58667C4.52 4.43335 4.92 4.76668 4.92 5.70002V12.2333C4.92 13.1667 4.52 13.5 3.58667 13.5H2.92C1.98667 13.5 1.58667 13.1667 1.58667 12.2333Z"
-                    stroke="#6BAFB8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                    stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
               </button>
-              <button class="bordered-40 fz-10 outline-primary-gray d-flex align-items-center gap-10">
+              <button data-video-help class="outline-primary-gray bordered-40 fz-10 d-flex align-items-center gap-10">
                 <span>12</span>
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
                   <path opacity="0.4"
                     d="M4.98669 3.76661L7.05336 2.16661C7.32003 1.89994 7.92003 1.76661 8.32003 1.76661H10.8534C11.6534 1.76661 12.52 2.36661 12.72 3.16661L14.32 8.03327C14.6534 8.96661 14.0534 9.76661 13.0534 9.76661H10.3867C9.98669 9.76661 9.65336 10.0999 9.72003 10.5666L10.0534 12.6999C10.1867 13.2999 9.78669 13.9666 9.18669 14.1666C8.65336 14.3666 7.98669 14.0999 7.72003 13.6999L4.98669 9.63327"
-                    stroke="#6BAFB8" stroke-width="1.5" stroke-miterlimit="10" />
+                    stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" />
                   <path
                     d="M1.58667 3.76665V10.3C1.58667 11.2333 1.98667 11.5667 2.92 11.5667H3.58667C4.52 11.5667 4.92 11.2333 4.92 10.3V3.76665C4.92 2.83332 4.52 2.49998 3.58667 2.49998H2.92C1.98667 2.49998 1.58667 2.83332 1.58667 3.76665Z"
-                    stroke="#6BAFB8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                    stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
               </button>
             </div>
           </div>
           <!-- Add question button -->
-          <button class="btn-outlined-base btn-main mb-4" type="button" data-bs-toggle="modal"
+          <button class="t-btn t-btn--secondary mb-4" type="button" data-bs-toggle="modal"
             data-bs-target="#addQuestionModal">
             <span>Add question</span>
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
@@ -1163,12 +1097,12 @@
                 </div>
               </div>
               <div class="tender-footer w-fit">
-                <a href="trsyat-tenders-ltr.html" class="btn-main outline-primary-gray fz-14 fw-medium">
+                <a href="trsyat-tenders-ltr.html" class="t-btn t-btn--secondary t-btn--back">
                   <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"
                     style="transform: rotate(180deg);">
-                    <path d="M12.025 15.0586L17.0833 10.0002L12.025 4.94189" stroke="#6BAFB8" stroke-width="1.5"
+                    <path d="M12.025 15.0586L17.0833 10.0002L12.025 4.94189" stroke="currentColor" stroke-width="1.5"
                       stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
-                    <path opacity="0.4" d="M2.91667 10H16.9417" stroke="#6BAFB8" stroke-width="1.5"
+                    <path opacity="0.4" d="M2.91667 10H16.9417" stroke="currentColor" stroke-width="1.5"
                       stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
                   </svg>
                   <span>Back to tenders list</span>
@@ -1305,15 +1239,15 @@
   </div>
 
   <!-- jQuery -->
-  <script src="assets/js/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
   <!-- Bootstrap JS -->
-  <script src="assets/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
   <!-- DataTables JS -->
-  <script src="assets/js/jquery.dataTables.min.js"></script>
-  <script src="assets/js/dataTables.bootstrap5.min.js"></script>
-  <script src="assets/js/dataTables.responsive.min.js"></script>
-  <script src="assets/js/responsive.bootstrap5.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/datatables.net@1.13.6/js/jquery.dataTables.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/datatables.net-bs5@1.13.6/js/dataTables.bootstrap5.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/datatables.net-responsive@2.5.0/js/dataTables.responsive.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/datatables.net-responsive-bs5@2.5.0/js/responsive.bootstrap5.min.js"></script>
   <!-- Custom JS -->
   <script src="js/main.js" defer></script>
   <script src="js/dataTable.js" defer></script>

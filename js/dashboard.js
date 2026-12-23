@@ -23,7 +23,7 @@ document.addEventListener('DOMContentLoaded', function () {
         },
         options: {
             ...commonOptions,
-            layout: { padding: { left: 24, right: 8, top: 8 } },
+            layout: { padding: { left: window.innerWidth < 768 ? 40 : 24, right: 8, top: 8 } },
             scales: {
                 y: {
                     position: 'right',

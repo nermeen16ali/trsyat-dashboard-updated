@@ -13,6 +13,16 @@ document.addEventListener("DOMContentLoaded", () => {
             fileInput.click();
         });
 
+        // The box works from the keyboard like a button.
+        uploadBox.tabIndex = 0;
+        uploadBox.setAttribute("role", "button");
+        uploadBox.addEventListener("keydown", (e) => {
+            if (e.key !== "Enter" && e.key !== " ") return;
+            e.preventDefault();
+            fileInput.click();
+        });
+        fileInput.form?.addEventListener("reset", () => handleFile(null, fileInfo, errorMsg));
+
         uploadBox.addEventListener("dragover", (e) => {
             e.preventDefault();
             uploadBox.classList.add("dragover");
@@ -25,6 +35,8 @@ document.addEventListener("DOMContentLoaded", () => {
         uploadBox.addEventListener("drop", (e) => {
             e.preventDefault();
             uploadBox.classList.remove("dragover");
+            // Put the dropped file in the field, so it is sent with the form.
+            fileInput.files = e.dataTransfer.files;
             handleFile(e.dataTransfer.files[0], fileInfo, errorMsg);
         });
 
@@ -48,9 +60,12 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        const sizeMB = (file.size / (1024 * 1024)).toFixed(2);
+        const size = file.size < 1024 * 1024
+            ? `${Math.max(1, Math.round(file.size / 1024))} KB`
+            : `${(file.size / (1024 * 1024)).toFixed(1)} MB`;
+        // \u2068 and \u2069 keep a mixed Arabic and Latin file name in the right order.
 
-        fileInfo.textContent = `تم اختيار الملف: ${file.name} (${sizeMB} MB)`;
+        fileInfo.textContent = `تم اختيار الملف: \u2068${file.name}\u2069 (\u2068${size}\u2069)`;
         fileInfo.classList.remove("d-none");
 
         // 👉 upload logic later

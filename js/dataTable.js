@@ -18,6 +18,7 @@
 // });
 
 $(document).ready(function () {
+  if (!$.fn.DataTable) return; // page has no data table
   const isRTL = document.documentElement.dir === "rtl";
 
   const rightArrow = `

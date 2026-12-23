@@ -9,15 +9,16 @@
     <meta name="description" content="Login to Trsyat platform for tender management." />
 
     <!-- Inter Font -->
-<link href="assets/css/inter.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,100..900;1,100..900&amp;display=swap" rel="stylesheet">
 
     <!-- Bootstrap 5 LTR CSS -->
-    <link href="assets/css/bootstrap.min.css" rel="stylesheet" />
-    <link href="assets/css/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 
 
     <!-- Custom CSS -->
     <link rel="stylesheet" href="css/main.css" />
+    <link rel="stylesheet" href="css/buttons.css" />
 </head>
 
 <body class="sign-page">
@@ -129,13 +130,13 @@
                                     onclick="showForm('forgotPasswordForm'); return false;">Forgot Password?</a>
                             </div>
 
-                            <button type="submit" class="btn-primary middle-btn w-100 mb-4 d-flex align-items-center justify-content-center gap-2"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M7.41667 6.3C7.675 3.3 9.21667 2.075 12.5917 2.075H12.7C16.425 2.075 17.9167 3.56667 17.9167 7.29167V12.725C17.9167 16.45 16.425 17.9417 12.7 17.9417H12.5917C9.24167 17.9417 7.7 16.7333 7.425 13.7833" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M1.66667 10H12.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.5417 7.20833L13.3333 10L10.5417 12.7917" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Login</button>
+                            <button type="submit" class="t-btn t-btn--primary t-btn--lg t-btn--block mb-4"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M7.41667 6.3C7.675 3.3 9.21667 2.075 12.5917 2.075H12.7C16.425 2.075 17.9167 3.56667 17.9167 7.29167V12.725C17.9167 16.45 16.425 17.9417 12.7 17.9417H12.5917C9.24167 17.9417 7.7 16.7333 7.425 13.7833" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path opacity="0.5" d="M1.66667 10H12.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10.5417 7.20833L13.3333 10L10.5417 12.7917" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Login</button>
                             <div class="d-flex align-items-center gap-12 seperator-part fz-14 mb-4">
                                 <span></span>
                                 <p class="flex-shrink-0">Or through</p>
                                 <span></span>
                             </div>
-                            <button class="google-register mb-4">
+                            <button class="t-btn t-btn--secondary t-btn--lg t-btn--block mb-4">
                                 <img src="images/google.svg" alt="Google">
                                 Sign in with Google
                             </button>
@@ -156,7 +157,7 @@
                                 <label class="form-label">Email Address</label>
                                 <input type="email" class="form-control" placeholder="Enter email address">
                             </div>
-                            <button type="button" class="btn-primary middle-btn w-100 mb-4"
+                            <button type="button" class="t-btn t-btn--primary t-btn--lg t-btn--block mb-4"
                                 onclick="showForm('otpForm')">Receive Code</button>
 
                             <div class="fz-12 text-gray text-center">
@@ -189,7 +190,7 @@
                                     placeholder="1">
                             </div>
 
-                            <button type="button" class="btn-primary middle-btn w-100 mb-4"
+                            <button type="button" class="t-btn t-btn--primary t-btn--lg t-btn--block mb-4"
                                 onclick="showForm('newPasswordForm')">Confirm</button>
 
                             <div class="sm-badge mx-auto fz-12 colored mb-4">
@@ -230,7 +231,7 @@
                                 </div>
                             </div>
 
-                            <button type="button" class="btn-primary middle-btn w-100 mb-4"
+                            <button type="button" class="t-btn t-btn--primary t-btn--lg t-btn--block mb-4"
                                 onclick="showForm('success-content')">Continue</button>
 
                             <div class="fz-12 text-gray text-center">
@@ -248,7 +249,7 @@
                                 <h1 class="section-title">Congratulations</h1>
                                 <h4 class="heading-4">Password changed successfully</h4>
                                 <p class="fz-14 text-gray mb-32">You can now log in using the new password.</p>
-                                <button type="button" class="btn-primary middle-btn w-100"
+                                <button type="button" class="t-btn t-btn--primary t-btn--lg t-btn--block"
                                     onclick="showForm('loginForm')">Go to Login</button>
                             </div>
                         </div>
@@ -259,9 +260,9 @@
     </div>
 
     <!-- jQuery -->
-    <script src="assets/js/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
     <!-- Bootstrap JS -->
-    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
     <script>
         function showForm(formId) {
             const forms = ['loginForm', 'forgotPasswordForm', 'otpForm', 'newPasswordForm', 'success-content'];

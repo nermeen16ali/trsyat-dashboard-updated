@@ -1,0 +1,377 @@
+/* =====================================================================
+   Trsyat buttons
+   One component for every button. Load after main.css.
+
+   <button class="t-btn t-btn--primary">حفظ</button>
+
+   Style (pick one)
+     --primary     the main action of a view. One per area.
+     --strong      starts or commits something: new request, start pricing, finish.
+     --secondary   everything beside the main action: back, cancel, export, edit.
+     --soft        opens the detail of a card, full width at its foot.
+     --quiet       low-key action next to a title or inside content.
+     --danger      deletes or cannot be undone.
+     --upgrade     upgrading the plan, and nothing else. Same button as the live dashboard.
+     --accent      main action on a dark surface.
+     --on-dark     second action on a dark surface.
+   Size            --sm 36px (tables, cards, toolbars) · default 44px · --lg 48px (sign-in, payment)
+   Shape           --icon square, needs aria-label · --block full width
+   Direction       --next / --back: the arrow leans the way it leads on hover
+   State           disabled or aria-disabled="true" · aria-busy (js/feedback.js adds the spinner)
+
+   Icons: inline SVG with stroke="currentColor", so they follow the text colour.
+   ===================================================================== */
+
+.t-btn {
+  --bg: transparent;
+  --fg: #0c2030;
+  --line: transparent;
+  --bg-hover: #eef3f4;
+  --line-hover: var(--line);
+  --bg-press: #e3eaec;
+  --edge: 0 0 transparent;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  max-width: 100%;
+  margin: 0;
+  padding: 6px 20px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+  box-shadow: var(--edge);
+  color: var(--fg);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.t-btn:hover {
+  background: var(--bg-hover);
+  border-color: var(--line-hover);
+  color: var(--fg);
+}
+
+.t-btn:active {
+  background: var(--bg-press);
+  box-shadow: none;
+}
+
+.t-btn:focus-visible {
+  outline: 2px solid #0c2030;
+  outline-offset: 2px;
+}
+
+.t-btn > svg,
+.t-btn > img {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  transition: transform 0.16s ease;
+}
+
+/* ---------- Style ---------- */
+.t-btn--primary {
+  --bg: #6bafb8;
+  --fg: #fff;
+  --line: #6bafb8;
+  --bg-hover: #397d86;
+  --line-hover: #397d86;
+  --bg-press: #2f6b73;
+}
+
+.t-btn--strong {
+  --bg: #0c2030;
+  --fg: #fff;
+  --line: #0c2030;
+  --bg-hover: #1b3547;
+  --line-hover: #1b3547;
+  --bg-press: #06141f;
+}
+
+.t-btn--secondary {
+  --bg: #fff;
+  --line: #c6d1d6;
+  --bg-hover: #f4f8f8;
+  --line-hover: #397d86;
+  --bg-press: #e3f0f2;
+  --edge: 0 1px 1px rgba(12, 32, 48, 0.05);
+}
+
+.t-btn--soft {
+  --bg: #e9f3f4;
+  --fg: #2a626a;
+  --line: #e9f3f4;
+  --bg-hover: #dbebed;
+  --line-hover: #dbebed;
+  --bg-press: #cfe3e6;
+}
+
+.t-btn--quiet {
+  --fg: #2f6b73;
+  --bg-hover: #e9f3f4;
+  --bg-press: #dbebed;
+}
+
+.t-btn--danger {
+  --bg: #fff;
+  --fg: #b3261e;
+  --line: #e8bcb8;
+  --bg-hover: #b3261e;
+  --line-hover: #b3261e;
+  --bg-press: #8f1d17;
+  --edge: 0 1px 1px rgba(12, 32, 48, 0.05);
+}
+
+.t-btn--danger:hover,
+.t-btn--danger:active {
+  color: #fff;
+}
+
+.t-btn--accent {
+  --bg: #6bafb8;
+  --line: #6bafb8;
+  --bg-hover: #86c2ca;
+  --line-hover: #86c2ca;
+  --bg-press: #5a9ca5;
+}
+
+/* Same look as the live dashboard's upgrade button: teal, branch icon, soft light on two corners */
+.t-btn--upgrade {
+  --bg: #397d86;
+  --fg: #fff;
+  --line: rgba(255, 255, 255, 0.16);
+  --bg-hover: #397d86;
+  --bg-press: #2f6b73;
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  gap: 10px;
+  transition: transform 0.3s, box-shadow 0.3s, background-color 0.16s ease;
+}
+
+.t-btn--upgrade::before,
+.t-btn--upgrade::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 98px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fff;
+  filter: blur(8.5px);
+  pointer-events: none;
+}
+
+.t-btn--upgrade::before {
+  top: 0;
+  inset-inline-start: -36px;
+}
+
+.t-btn--upgrade::after {
+  bottom: -4px;
+  inset-inline-end: -37px;
+}
+
+.t-btn--upgrade:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 40px rgba(100, 154, 161, 0.4);
+}
+
+.t-btn--upgrade > svg {
+  width: 20px;
+  height: 20px;
+}
+
+.t-btn--on-dark {
+  --fg: #fff;
+  --line: rgba(255, 255, 255, 0.36);
+  --bg-hover: rgba(255, 255, 255, 0.1);
+  --line-hover: rgba(255, 255, 255, 0.7);
+  --bg-press: rgba(255, 255, 255, 0.18);
+}
+
+.t-btn--accent:focus-visible,
+.cd-quota-hero .t-btn--upgrade:focus-visible,
+.top-navbar .t-btn--upgrade:focus-visible,
+.t-btn--on-dark:focus-visible {
+  outline-color: #fff;
+}
+
+/* ---------- Size and shape ---------- */
+.t-btn--sm {
+  min-height: 36px;
+  padding: 4px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  gap: 6px;
+}
+
+.t-btn--sm > svg,
+.t-btn--sm > img {
+  width: 16px;
+  height: 16px;
+}
+
+/* Top bar */
+.t-btn--upgrade.t-btn--sm {
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  gap: 10px;
+}
+
+.t-btn--upgrade.t-btn--sm > svg {
+  width: 20px;
+  height: 20px;
+}
+
+.t-btn--lg {
+  min-height: 48px;
+  padding: 8px 28px;
+  font-size: 15px;
+}
+
+.t-btn--lg > svg,
+.t-btn--lg > img {
+  width: 20px;
+  height: 20px;
+}
+
+.t-btn--block {
+  width: 100%;
+}
+
+.t-btn--icon {
+  width: 44px;
+  padding: 0;
+}
+
+.t-btn--icon.t-btn--sm {
+  width: 36px;
+}
+
+/* ---------- Direction ---------- */
+.t-btn--next:hover > svg,
+[dir="ltr"] .t-btn--back:hover > svg {
+  transform: translateX(-3px);
+}
+
+.t-btn--back:hover > svg,
+[dir="ltr"] .t-btn--next:hover > svg {
+  transform: translateX(3px);
+}
+
+/* ---------- State ---------- */
+.t-btn:disabled:not([aria-busy]),
+.t-btn[aria-disabled="true"] {
+  background: #eef1f3;
+  border-color: #e1e7ea;
+  box-shadow: none;
+  color: #7c8a92;
+  cursor: not-allowed;
+}
+
+.t-btn:disabled > svg,
+.t-btn[aria-disabled="true"] > svg {
+  transform: none;
+}
+
+.t-btn[aria-busy] {
+  cursor: progress;
+}
+
+.t-btn .spinner-border {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  border-width: 2px;
+}
+
+/* ---------- Square icon buttons in tables, cards and page headers (existing markup) ---------- */
+button.icon-container.gray-outline-btn,
+a.icon-container.gray-outline-btn {
+  border-color: #dde5e8;
+  border-radius: 10px;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+button.icon-container.gray-outline-btn:hover,
+a.icon-container.gray-outline-btn:hover {
+  border-color: #397d86;
+  background: #f4f8f8;
+}
+
+button.icon-container.gray-outline-btn.red-colored:hover {
+  border-color: #e8bcb8;
+  background: #fdf3f2;
+}
+
+button.icon-container.gray-outline-btn:focus-visible,
+a.icon-container.gray-outline-btn:focus-visible {
+  outline: 2px solid #0c2030;
+  outline-offset: 2px;
+}
+
+/* ---------- Layout inside the dashboard ---------- */
+.modal .t-btn,
+.offcanvas .t-btn {
+  margin: 0;
+}
+
+/* Narrow places: side panel headers and board cards */
+.spg-projects-sidebar-header > .t-btn,
+.kanban-column .t-btn {
+  padding-inline: 12px;
+}
+
+.kanban-column .t-btn {
+  min-height: 40px;
+  gap: 6px;
+  font-size: 13px;
+}
+
+@media (max-width: 767.98px) {
+  .t-btn {
+    white-space: normal;
+  }
+
+  .cn-search-form.search-filter-bar > .search-box {
+    flex: 1 1 100%;
+  }
+
+  .t-btn:not(.t-btn--sm, .t-btn--icon, .t-btn--lg) {
+    padding-inline: 14px;
+  }
+
+  .spg-wizard-actions > .t-btn.t-btn {
+    padding-inline: 8px;
+    gap: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .t-btn,
+  .t-btn > svg {
+    transition: none;
+  }
+
+  .t-btn:hover > svg {
+    transform: none !important;
+  }
+
+  .t-btn--upgrade:hover {
+    transform: none;
+  }
+}

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أزرار ترسيات</title>
+  <link rel="icon" type="image/png" href="images/trsyat-logo.svg" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/buttons.css" />
+  <style>
+    /* Reference page only */
+    body { background: #fff !important; }
+    .ref { max-width: 1080px; margin: 0 auto; padding: 48px 24px 72px; }
+    .ref h1 { font-size: 26px; font-weight: 700; margin-bottom: 8px; }
+    .ref h2 { font-size: 18px; font-weight: 500; margin: 48px 0 4px; }
+    .ref p { color: #5a6870; font-size: 14px; line-height: 1.8; margin: 0; max-width: 68ch; }
+    .ref dl { margin: 16px 0 0; }
+    .ref dl > div { display: grid; grid-template-columns: 220px 1fr 210px; gap: 24px; align-items: center; padding: 14px 0; border-top: 1px solid #e8edef; }
+    .ref dt { font-weight: 400; }
+    .ref dd { margin: 0; font-size: 14px; line-height: 1.7; color: #33424b; }
+    .ref code { direction: ltr; display: block; text-align: left; color: #5a6870; font-size: 13px; }
+    .ref .dark { background: #0c2030; border-radius: 12px; margin-top: 12px; padding: 14px 20px !important; border: 0 !important; }
+    .ref .dark dd, .ref .dark code { color: #d5dfe3; }
+    .ref .row-set { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 16px; }
+    .ref .foot { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; border: 1px solid #e8edef; border-radius: 12px; padding: 20px; margin-top: 16px; }
+    @media (max-width: 767.98px) { .ref dl > div { grid-template-columns: 1fr; gap: 8px; } }
+  </style>
+</head>
+
+<body>
+  <svg width="0" height="0" class="position-absolute" aria-hidden="true">
+    <defs>
+      <g id="next"><path d="M8.5 15.6 3.4 10.5l5.1-5.1M17.6 10.5h-14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></g>
+      <g id="back"><path d="m12 15.1 5.1-5.1L12 4.9M2.9 10h14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></g>
+      <g id="plus"><path d="M10 4v12M4 10h12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /></g>
+      <g id="edit"><path d="m11.5 4.5 4 4L7 17H3v-4l8.5-8.5Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" /></g>
+      <g id="play"><path d="M8 7v6l5-3-5-3Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" /><circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5" /></g>
+    </defs>
+  </svg>
+  <main class="ref">
+    <h1>أزرار ترسيات</h1>
+    <p>مكوّن واحد لكل أزرار اللوحة. اختر النوع حسب وظيفة الزر، ثم المقاس حسب مكانه.</p>
+
+    <h2>الأنواع</h2>
+    <dl>
+      <div><dt><button type="button" class="t-btn t-btn--primary">حفظ التعديلات</button></dt><dd>الإجراء الرئيسي في الشاشة. زر واحد في كل قسم.</dd><code>t-btn--primary</code></div>
+      <div><dt><button type="button" class="t-btn t-btn--strong"><svg viewBox="0 0 20 20" aria-hidden="true"><use href="#plus" /></svg>طلب جديد</button></dt><dd>يبدأ طلبًا أو يعتمده: طلب جديد، بدء التسعير، إنهاء الطلب.</dd><code>t-btn--strong</code></div>
+      <div><dt><button type="button" class="t-btn t-btn--secondary">إلغاء</button></dt><dd>كل ما يرافق الإجراء الرئيسي: السابق، إلغاء، تصدير، تعديل.</dd><code>t-btn--secondary</code></div>
+      <div><dt><button type="button" class="t-btn t-btn--soft t-btn--next">عرض الطلبات<svg viewBox="0 0 20 20" aria-hidden="true"><use href="#next" /></svg></button></dt><dd>يفتح تفاصيل بطاقة، ويكون في أسفلها بعرضها الكامل.</dd><code>t-btn--soft</code></div>
+      <div><dt><button type="button" class="t-btn t-btn--quiet">مسح التصفية</button></dt><dd>إجراء مساعد بجانب عنوان أو داخل المحتوى.</dd><code>t-btn--quiet</code></div>
+      <div><dt><button type="button" class="t-btn t-btn--danger">حذف الملف</button></dt><dd>حذف أو إجراء لا يمكن التراجع عنه.</dd><code>t-btn--danger</code></div>
+      <div class="dark"><dt><button type="button" class="t-btn t-btn--upgrade"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><g opacity="0.4"><path d="M15.8333 13.3333V5.41667C15.8333 4.5 15.0833 3.75 14.1666 3.75H10.4166" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.5 1.66675L10 3.75008L12.5 5.83341" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g><path opacity="0.4" d="M4.16663 7.5V13.3333" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.37496 7.08342C5.87073 7.08342 7.08329 5.87085 7.08329 4.37508C7.08329 2.87931 5.87073 1.66675 4.37496 1.66675C2.87919 1.66675 1.66663 2.87931 1.66663 4.37508C1.66663 5.87085 2.87919 7.08342 4.37496 7.08342Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.16663 18.3333C5.54734 18.3333 6.66663 17.214 6.66663 15.8333C6.66663 14.4525 5.54734 13.3333 4.16663 13.3333C2.78591 13.3333 1.66663 14.4525 1.66663 15.8333C1.66663 17.214 2.78591 18.3333 4.16663 18.3333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.8334 18.3333C17.2141 18.3333 18.3334 17.214 18.3334 15.8333C18.3334 14.4525 17.2141 13.3333 15.8334 13.3333C14.4527 13.3333 13.3334 14.4525 13.3334 15.8333C13.3334 17.214 14.4527 18.3333 15.8334 18.3333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>ترقية الحساب</button></dt><dd>ترقية الباقة فقط. لا يُستخدم لأي إجراء آخر.</dd><code>t-btn--upgrade</code></div>
+      <div class="dark"><dt><button type="button" class="t-btn t-btn--accent">المتابعة إلى الدفع</button></dt><dd>الإجراء الرئيسي على خلفية داكنة.</dd><code>t-btn--accent</code></div>
+      <div class="dark"><dt><button type="button" class="t-btn t-btn--on-dark">تفاصيل الباقة</button></dt><dd>الإجراء الثاني على خلفية داكنة.</dd><code>t-btn--on-dark</code></div>
+    </dl>
+
+    <h2>المقاسات</h2>
+    <dl>
+      <div><dt><button type="button" class="t-btn t-btn--primary t-btn--sm">التفاصيل</button></dt><dd>36 بكسل، للجداول والبطاقات وأشرطة الأدوات.</dd><code>t-btn--sm</code></div>
+      <div><dt><button type="button" class="t-btn t-btn--primary">متابعة</button></dt><dd>44 بكسل، المقاس الأساسي في النماذج والنوافذ.</dd><code>t-btn</code></div>
+      <div><dt><button type="button" class="t-btn t-btn--primary t-btn--lg">تسجيل الدخول</button></dt><dd>48 بكسل، لتسجيل الدخول والدفع.</dd><code>t-btn--lg</code></div>
+      <div><dt><button type="button" class="t-btn t-btn--secondary t-btn--icon" aria-label="تعديل"><svg viewBox="0 0 20 20" aria-hidden="true"><use href="#edit" /></svg></button></dt><dd>أيقونة فقط، مع وصف للقارئ الصوتي.</dd><code>t-btn--icon + aria-label</code></div>
+    </dl>
+
+    <h2>الحالات</h2>
+    <p>مرّر المؤشر أو استخدم مفتاح Tab لرؤية التمرير والتركيز.</p>
+    <div class="row-set">
+      <button type="button" class="t-btn t-btn--primary">عادي</button>
+      <button type="button" class="t-btn t-btn--primary" disabled>غير متاح</button>
+      <button type="button" class="t-btn t-btn--primary" disabled aria-busy><span class="spinner-border" aria-hidden="true"></span>جارٍ الحفظ</button>
+      <button type="button" class="t-btn t-btn--secondary">عادي</button>
+      <button type="button" class="t-btn t-btn--secondary" disabled>غير متاح</button>
+    </div>
+
+    <h2>الترتيب</h2>
+    <p>الأزرار متجاورة في نهاية الصف، والإجراء الرئيسي آخرها.</p>
+    <div class="foot">
+      <button type="button" class="t-btn t-btn--secondary t-btn--back"><svg viewBox="0 0 20 20" aria-hidden="true"><use href="#back" /></svg>السابق</button>
+      <button type="button" class="t-btn t-btn--primary t-btn--next">متابعة إلى ملخص التكلفة<svg viewBox="0 0 20 20" aria-hidden="true"><use href="#next" /></svg></button>
+    </div>
+  </main>
+</body>
+
+</html>

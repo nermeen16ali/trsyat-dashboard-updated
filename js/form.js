@@ -1,14 +1,12 @@
-document.querySelectorAll("textarea").forEach((textarea) => {
+document.querySelectorAll("textarea[maxlength]").forEach((textarea) => {
   const charCount = textarea.nextElementSibling;
-
-  textarea.addEventListener("input", function () {
-    const currentLength = this.value.length;
-    const maxLength = this.getAttribute("maxlength");
-    charCount.textContent = `${currentLength}/${maxLength}`;
+  if (!charCount) return;
+  textarea.addEventListener("input", () => {
+    charCount.textContent = `${textarea.value.length}/${textarea.maxLength}`;
   });
 });
 
-document.getElementById("tenderForm").addEventListener("submit", function (e) {
+document.getElementById("tenderForm")?.addEventListener("submit", (e) => {
   e.preventDefault();
-  alert("تم إرسال النموذج بنجاح!");
+  TrsyatFeedback.toast("تم إرسال النموذج.");
 });

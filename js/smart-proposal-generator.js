@@ -66,6 +66,8 @@
   }
 
   function spgAlertSuccessCompact(title, text) {
+    // A toast does not interrupt filling the form.
+    if (window.TrsyatFeedback) return TrsyatFeedback.toast(text);
     if (!spgSwalAvailable()) return;
 
     Swal.fire({
@@ -161,9 +163,9 @@
         htmlContainer: "swal2-spg-confirm-text",
         icon: "swal2-spg-confirm-icon",
         confirmButton:
-          "btn-main badge-rejected swal2-spg-confirm-delete",
+          "t-btn t-btn--danger swal2-spg-confirm-delete",
         cancelButton:
-          "btn-main btn-primary-outline swal2-spg-confirm-cancel",
+          "t-btn t-btn--secondary swal2-spg-confirm-cancel",
         actions: "swal2-spg-confirm-actions",
       },
       buttonsStyling: false,
@@ -394,6 +396,12 @@
 
       if (!docsCount) {
         requiredMsg?.classList.remove("d-none");
+        // The note goes away as soon as a document is in the table.
+        new MutationObserver((_, watcher) => {
+          if (!$("#spgDocumentsTableBody").querySelector("tr")) return;
+          requiredMsg?.classList.add("d-none");
+          watcher.disconnect();
+        }).observe($("#spgDocumentsTableBody"), { childList: true });
         $("#spgDocDraftName")?.focus();
         return false;
       }
@@ -505,6 +513,14 @@
             ?.value || ""
         ).trim(),
     };
+  }
+
+  /** Error text under the field itself. False when feedback.js is not on the page. */
+  function spgFieldError(selector, message) {
+    if (!window.TrsyatFeedback) return false;
+    TrsyatFeedback.error($(selector), message);
+    $(selector).focus();
+    return true;
   }
 
   function showDocumentFormError(message) {
@@ -800,11 +816,9 @@
       getDocumentDraftFields();
 
     if (!name) {
-      showDocumentFormError(
-        spgIsEn()
-          ? "Please enter a file name"
-          : "يرجى إدخال اسم الملف"
-      );
+      const message = spgIsEn() ? "Please enter a file name" : "يرجى إدخال اسم الملف";
+      if (spgFieldError("#spgDocDraftName", message)) return;
+      showDocumentFormError(message);
 
       $("#spgDocDraftName")
         ?.classList.add(
@@ -1439,11 +1453,9 @@
       getTeamDraftFields();
 
     if (!fields.name) {
-      showTeamFormError(
-        spgIsEn()
-          ? "Please enter the employee name"
-          : "يرجى إدخال اسم الموظف"
-      );
+      const message = spgIsEn() ? "Please enter the employee name" : "يرجى إدخال اسم الموظف";
+      if (spgFieldError("#spgTeamDraftName", message)) return;
+      showTeamFormError(message);
 
       $("#spgTeamDraftName")
         ?.focus();
@@ -1897,11 +1909,9 @@
       getContractDraftFields();
 
     if (!fields.projectName) {
-      showContractFormError(
-        spgIsEn()
-          ? "Please enter the project name"
-          : "يرجى إدخال اسم المشروع"
-      );
+      const message = spgIsEn() ? "Please enter the project name" : "يرجى إدخال اسم المشروع";
+      if (spgFieldError("#spgContractDraftProjectName", message)) return;
+      showContractFormError(message);
 
       $("#spgContractDraftProjectName")
         ?.focus();
@@ -3013,7 +3023,7 @@
         document.dispatchEvent(new CustomEvent("spg:tokens-activate", { detail: { resume: btn.hasAttribute("data-tkn-resume") } }));
       });
     });
-    // Collapse / expand the usage card (always open on page load)
+    // Collapse / expand the usage card (open on load; closed on phones, where it would push the steps off screen)
     const tknBody = document.getElementById("tknBody");
     const tknToggle = document.querySelector(".tkn-toggle");
     if (tknBody && tknToggle) {
@@ -3025,6 +3035,12 @@
       };
       tknBody.addEventListener("show.bs.collapse", () => sync(true));
       tknBody.addEventListener("hide.bs.collapse", () => sync(false));
+      if (window.matchMedia("(max-width: 767.98px)").matches) {
+        tknBody.classList.remove("show");
+        tknToggle.classList.add("collapsed");
+        tknToggle.setAttribute("aria-expanded", "false");
+        sync(false);
+      }
     }
 
     document.querySelectorAll("[data-tkn-later]").forEach((btn) =>

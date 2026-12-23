@@ -8,8 +8,9 @@
   <title>تسعير المناقصات</title>
   <meta name="description"
     content="خدمة تسعير المناقصات في ترسيات — ابحث عن تكلفة البنود وقارن الأسعار من مصادر متعددة." />
-  <link href="assets/css/bootstrap.rtl.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css" rel="stylesheet" />
   <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/buttons.css" />
 </head>
 
 <body>
@@ -17,7 +18,7 @@
   <div class="modal fade" id="tpManualPriceModal" tabindex="-1" aria-labelledby="tpManualPriceModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content w-620">
-        <form id="tpManualForm">
+        <form id="tpManualForm" novalidate>
           <div class="modal-header brd-btm">
             <h6 class="modal-title" id="tpManualPriceModalLabel">تسعير البند يدوياً</h6>
             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="إغلاق"></button>
@@ -26,13 +27,15 @@
             <div class="tender-card p-12">
               <p class="black-text fz-14 mb-3" id="tpManualDescription"></p>
               <label class="form-label" for="tpManualUnitPrice">سعر الوحدة بالريال قبل الضريبة</label>
-              <input type="number" class="form-control" id="tpManualUnitPrice">
+              <input type="number" class="form-control" id="tpManualUnitPrice" min="0" step="any" aria-describedby="tpManualUnitPriceError">
+              <div class="invalid-feedback" id="tpManualUnitPriceError">أدخل سعراً أكبر من صفر.</div>
               <p class="fz-12 text-gray mt-2 mb-0">سيُحفظ هذا البند فقط كسعر يدوي، ولن تغيّره إعادة التسعير تلقائياً.</p>
             </div>
           </div>
           <div class="modal-footer gap-3 flex-nowrap">
-            <button type="submit" class="btn-main btn-primary w-100">حفظ السعر</button>
-            <button type="button" class="btn-main btn-primary-outline w-100" data-bs-dismiss="modal">إلغاء السعر اليدوي</button>
+            <button type="submit" class="t-btn t-btn--primary t-btn--block">حفظ السعر</button>
+            <button type="button" class="t-btn t-btn--secondary t-btn--block" data-bs-dismiss="modal" id="tpManualCancel">إلغاء</button>
+            <button type="button" class="t-btn t-btn--secondary t-btn--block d-none" id="tpManualRemove">إلغاء السعر اليدوي</button>
           </div>
         </form>
       </div>
@@ -42,7 +45,7 @@
   <div class="modal fade" id="tpItemModal" tabindex="-1" aria-labelledby="tpItemModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content w-620">
-        <form id="tpItemForm">
+        <form id="tpItemForm" novalidate>
           <div class="modal-header brd-btm">
             <h6 class="modal-title" id="tpItemModalLabel">إضافة / تعديل بند</h6>
             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="إغلاق"></button>
@@ -51,16 +54,16 @@
             <div class="tender-card p-12">
               <div class="row g-3">
                 <div class="col-md-4"><label class="form-label" for="tpItemNumber">رقم البند</label><input type="text" class="form-control" id="tpItemNumber"></div>
-                <div class="col-md-8"><label class="form-label" for="tpItemName">اسم البند</label><input type="text" class="form-control" id="tpItemName"></div>
+                <div class="col-md-8"><label class="form-label" for="tpItemName">اسم البند</label><input type="text" class="form-control" id="tpItemName" aria-describedby="tpItemNameError"><div class="invalid-feedback" id="tpItemNameError">اكتب اسم البند.</div></div>
                 <div class="col-12"><label class="form-label" for="tpItemNotes">المواصفات</label><textarea class="form-control" id="tpItemNotes" rows="3"></textarea></div>
                 <div class="col-md-6"><label class="form-label" for="tpItemUnit">الوحدة</label><input type="text" class="form-control" id="tpItemUnit"></div>
-                <div class="col-md-6"><label class="form-label" for="tpItemQty">الكمية</label><input type="number" class="form-control" id="tpItemQty"></div>
+                <div class="col-md-6"><label class="form-label" for="tpItemQty">الكمية</label><input type="number" class="form-control" id="tpItemQty" min="0" step="any"></div>
               </div>
             </div>
           </div>
           <div class="modal-footer gap-3 flex-nowrap">
-            <button type="submit" class="btn-main btn-primary w-100">حفظ البند</button>
-            <button type="button" class="btn-main btn-primary-outline w-100" data-bs-dismiss="modal">إلغاء</button>
+            <button type="submit" class="t-btn t-btn--primary t-btn--block">حفظ البند</button>
+            <button type="button" class="t-btn t-btn--secondary t-btn--block" data-bs-dismiss="modal">إلغاء</button>
           </div>
         </form>
       </div>
@@ -234,7 +237,7 @@
               </div>
             </div>
             <a href="notifications.html"
-              class="d-block p-10 fz-14 fw-medium w-100 rounded-12 btn-primary w-100 text-center">
+              class="t-btn t-btn--primary t-btn--block">
               عرض جميع الإشعارات
             </a>
           </div>
@@ -402,25 +405,11 @@
             </ul>
           </div>
           <a href="support.html" class="nav-link">
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path
-                d="M18.3083 15.2751C18.3083 15.5751 18.2416 15.8834 18.1 16.1834C17.9583 16.4834 17.775 16.7667 17.5333 17.0334C17.125 17.4834 16.675 17.8084 16.1666 18.0168C15.6666 18.2251 15.125 18.3334 14.5416 18.3334C13.6916 18.3334 12.7833 18.1334 11.825 17.7251C10.8666 17.3167 9.90829 16.7667 8.95829 16.0751C7.99996 15.3751 7.09163 14.6001 6.22496 13.7417C5.36663 12.8751 4.59163 11.9667 3.89996 11.0167C3.21663 10.0667 2.66663 9.11675 2.26663 8.17508C1.86663 7.22508 1.66663 6.31675 1.66663 5.45008C1.66663 4.88341 1.76663 4.34175 1.96663 3.84175C2.16663 3.33341 2.48329 2.86675 2.92496 2.45008C3.45829 1.92508 4.04163 1.66675 4.65829 1.66675C4.89163 1.66675 5.12496 1.71675 5.33329 1.81675C5.54996 1.91675 5.74163 2.06675 5.89163 2.28341L7.82496 5.00841C7.97496 5.21675 8.08329 5.40841 8.15829 5.59175C8.23329 5.76675 8.27496 5.94175 8.27496 6.10008C8.27496 6.30008 8.21663 6.50008 8.09996 6.69175C7.99163 6.88341 7.83329 7.08341 7.63329 7.28341L6.99996 7.94175C6.90829 8.03341 6.86663 8.14175 6.86663 8.27508C6.86663 8.34175 6.87496 8.40008 6.89163 8.46675C6.91663 8.53341 6.94163 8.58341 6.95829 8.63341C7.10829 8.90841 7.36663 9.26675 7.73329 9.70008C8.10829 10.1334 8.50829 10.5751 8.94163 11.0167C9.39163 11.4584 9.82496 11.8667 10.2666 12.2417C10.7 12.6084 11.0583 12.8584 11.3416 13.0084C11.3833 13.0251 11.4333 13.0501 11.4916 13.0751C11.5583 13.1001 11.625 13.1084 11.7 13.1084C11.8416 13.1084 11.95 13.0584 12.0416 12.9667L12.675 12.3417C12.8833 12.1334 13.0833 11.9751 13.275 11.8751C13.4666 11.7584 13.6583 11.7001 13.8666 11.7001C14.025 11.7001 14.1916 11.7334 14.375 11.8084C14.5583 11.8834 14.75 11.9917 14.9583 12.1334L17.7166 14.0917C17.9333 14.2417 18.0833 14.4167 18.175 14.6251C18.2583 14.8334 18.3083 15.0417 18.3083 15.2751Z"
-                fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-miterlimit="10" />
-              <path opacity="0.4"
-                d="M15.4167 7.49992C15.4167 6.99992 15.025 6.23325 14.4417 5.60825C13.9083 5.03325 13.2 4.58325 12.5 4.58325"
-                stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-              <path opacity="0.4" d="M18.3333 7.50008C18.3333 4.27508 15.725 1.66675 12.5 1.66675" stroke="currentColor"
-                stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path opacity="0.4" d="M5 18v-5.5C5 8.4 8.1 5 12 5s7 3.4 7 7.5V18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /><path d="M5 13.5h1c1.1 0 2 .9 2 2V18c0 1.1-.9 2-2 2H5c-.6 0-1-.4-1-1v-4.5c0-.6.4-1 1-1Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /><path d="M19 13.5h-1c-1.1 0-2 .9-2 2V18c0 1.1.9 2 2 2h1c.6 0 1-.4 1-1v-4.5c0-.6-.4-1-1-1Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /></svg>
 
             <span>الدعم الفني</span>
           </a>
-          <a href="upgrade.html" class="btn-primary-shadowed">
-            <div class="btn-shadow-top"></div>
-            <div class="btn-shadow-bottom"></div>
-            <img src="images/programming-arrow.svg" alt="" />
-            ترقية الحساب
-          </a>
+          <a href="upgrade.html" class="t-btn t-btn--upgrade t-btn--sm"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"><g opacity="0.4"><path d="M15.8333 13.3333V5.41667C15.8333 4.5 15.0833 3.75 14.1666 3.75H10.4166" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.5 1.66675L10 3.75008L12.5 5.83341" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></g><path opacity="0.4" d="M4.16663 7.5V13.3333" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.37496 7.08342C5.87073 7.08342 7.08329 5.87085 7.08329 4.37508C7.08329 2.87931 5.87073 1.66675 4.37496 1.66675C2.87919 1.66675 1.66663 2.87931 1.66663 4.37508C1.66663 5.87085 2.87919 7.08342 4.37496 7.08342Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.16663 18.3333C5.54734 18.3333 6.66663 17.214 6.66663 15.8333C6.66663 14.4525 5.54734 13.3333 4.16663 13.3333C2.78591 13.3333 1.66663 14.4525 1.66663 15.8333C1.66663 17.214 2.78591 18.3333 4.16663 18.3333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M15.8334 18.3333C17.2141 18.3333 18.3334 17.214 18.3334 15.8333C18.3334 14.4525 17.2141 13.3333 15.8334 13.3333C14.4527 13.3333 13.3334 14.4525 13.3334 15.8333C13.3334 17.214 14.4527 18.3333 15.8334 18.3333Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>ترقية الحساب</a>
         </div>
       </div>
     </div>
@@ -447,38 +436,15 @@
           <span>الرئيسية</span>
         </a>
         <a href="tenders-management.html" class="nav-link">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-            <path
-              d="M11.5262 2.76065L11.4795 5.2873C11.4728 5.63397 11.6929 6.09398 11.9729 6.30065L13.6262 7.55396C14.6862 8.35396 14.5129 9.33397 13.2462 9.73397L11.0929 10.4073C10.7329 10.5206 10.3529 10.914 10.2595 11.2806L9.74619 13.2406C9.33952 14.7873 8.32618 14.9406 7.48618 13.5806L6.31284 11.6806C6.09951 11.334 5.59284 11.074 5.19284 11.094L2.9662 11.2073C1.37287 11.2873 0.919527 10.3673 1.95953 9.15398L3.27951 7.62063C3.52618 7.33397 3.63951 6.80064 3.52618 6.44064L2.85288 4.2873C2.45955 3.02063 3.1662 2.32064 4.4262 2.73397L6.39288 3.38064C6.72621 3.48731 7.2262 3.41397 7.5062 3.2073L9.55954 1.7273C10.6662 0.927301 11.5528 1.39398 11.5262 2.76065Z"
-              stroke="#6F6F6F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-            <path opacity="0.4" d="M14.6059 14.6665L12.5859 12.6465" stroke="#6F6F6F" stroke-width="1.5"
-              stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M21 7.5v9c0 3-1.5 5-5 5H8c-3.5 0-5-2-5-5v-9c0-3 1.5-5 5-5h8c3.5 0 5 2 5 5Z" stroke="#6F6F6F" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" /><path d="M15.5 2.5v7.3c0 .5-.6.7-.9.4l-2.250-2.100a.5.5 0 0 0-.7 0L9.400 10.200c-.3.3-.9.1-.9-.4V2.5" stroke="#6F6F6F" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M12.5 14h4.5M8.5 17.5H17" stroke="#6F6F6F" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" /></svg>
           <span>إدارة المناقصات</span>
         </a>
         <a href="nominated-tenders.html" class="nav-link">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-            <path
-              d="M14.6673 8.66732V6.00065C14.6673 2.66732 13.334 1.33398 10.0007 1.33398H6.00065C2.66732 1.33398 1.33398 2.66732 1.33398 6.00065V10.0007C1.33398 13.334 2.66732 14.6673 6.00065 14.6673H8.66732"
-              stroke="#6F6F6F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-            <path opacity="0.4" d="M10.666 12.954L11.7193 14.0007L13.9993 11.334" stroke="#292D32" stroke-width="1.5"
-              stroke-linecap="round" stroke-linejoin="round" />
-            <path opacity="0.4" d="M4.66602 7V9" stroke="#292D32" stroke-width="1.5" stroke-linecap="round"
-              stroke-linejoin="round" />
-            <path opacity="0.4" d="M8 7V9" stroke="#292D32" stroke-width="1.5" stroke-linecap="round"
-              stroke-linejoin="round" />
-            <path opacity="0.4" d="M11.334 7V9" stroke="#292D32" stroke-width="1.5" stroke-linecap="round"
-              stroke-linejoin="round" />
-          </svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M21 12a9 9 0 1 1-6.2-8.56" stroke="#6F6F6F" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M17 12a5 5 0 1 1-3.6-4.8" stroke="#6F6F6F" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" /><path d="M12 12l7-7" stroke="#6F6F6F" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" /><path d="M15.5 4.5L19 5l.5 3.5" stroke="#6F6F6F" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" /><path d="M12 12h.01" stroke="#6F6F6F" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
           <span>المناقصات المرشحة</span>
         </a>
         <a href="account-team.html" class="nav-link">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none">
-            <path d="M6.10671 7.24671C6.04004 7.24004 5.96004 7.24004 5.88671 7.24671C4.30004 7.19337 3.04004 5.89337 3.04004 4.29337C3.04004 2.66004 4.36004 1.33337 6.00004 1.33337C7.63337 1.33337 8.96004 2.66004 8.96004 4.29337C8.95337 5.89337 7.69337 7.19337 6.10671 7.24671Z" stroke="#6F6F6F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-            <path opacity="0.4" d="M10.94 2.66663C12.2333 2.66663 13.2733 3.71329 13.2733 4.99996C13.2733 6.25996 12.2733 7.28663 11.0266 7.33329C10.9733 7.32663 10.9133 7.32663 10.8533 7.33329" stroke="#6F6F6F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-            <path d="M2.77335 9.70663C1.16002 10.7866 1.16002 12.5466 2.77335 13.62C4.60669 14.8466 7.61335 14.8466 9.44669 13.62C11.06 12.54 11.06 10.78 9.44669 9.70663C7.62002 8.48663 4.61335 8.48663 2.77335 9.70663Z" stroke="#6F6F6F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-            <path opacity="0.4" d="M12.2266 13.3334C12.7066 13.2334 13.16 13.04 13.5333 12.7534C14.5733 11.9734 14.5733 10.6867 13.5333 9.90671C13.1666 9.62671 12.72 9.44004 12.2466 9.33337" stroke="#6F6F6F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" stroke="#6F6F6F" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" /><path d="M2.5 21c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5" stroke="#6F6F6F" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M16 3.3a4 4 0 0 1 0 7.4M18.5 14.8c1.8.9 3 2.9 3 5.2" stroke="#6F6F6F" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" /></svg>
           <span>فريق متابعة حسابك</span>
         </a>
         <a href="proposals-consultations.html" class="nav-link">
@@ -517,22 +483,7 @@
           <span>نتائج المناقصات</span>
         </a>
         <a href="tenders-pricing.html" class="nav-link active">
-          <svg xmlns="http://www.w3.org/2000/svg" width="17" height="16" viewBox="0 0 17 16" fill="none">
-            <path
-              d="M2.5555 13.6676C3.10884 14.2209 4.00217 14.2209 4.5555 13.6676L13.2222 5.00094C13.7755 4.4476 13.7755 3.55427 13.2222 3.00094C12.6688 2.4476 11.7755 2.4476 11.2222 3.00094L2.5555 11.6676C2.00217 12.2209 2.00217 13.1143 2.5555 13.6676Z"
-              stroke="#6F6F6F" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-            <path opacity="0.4" d="M12.2289 5.99414L10.2289 3.99414" stroke="#6F6F6F" stroke-width="1.5"
-              stroke-linecap="round" stroke-linejoin="round" />
-            <path opacity="0.4"
-              d="M5.88879 1.62732L6.88879 1.33398L6.59546 2.33398L6.88879 3.33398L5.88879 3.04065L4.88879 3.33398L5.18213 2.33398L4.88879 1.33398L5.88879 1.62732Z"
-              stroke="#6F6F6F" stroke-linecap="round" stroke-linejoin="round" />
-            <path opacity="0.4"
-              d="M3.22217 5.62732L4.22217 5.33398L3.92883 6.33398L4.22217 7.33398L3.22217 7.04065L2.22217 7.33398L2.5155 6.33398L2.22217 5.33398L3.22217 5.62732Z"
-              stroke="#6F6F6F" stroke-linecap="round" stroke-linejoin="round" />
-            <path opacity="0.4"
-              d="M13.2222 8.95935L14.2222 8.66602L13.9288 9.66602L14.2222 10.666L13.2222 10.3727L12.2222 10.666L12.5155 9.66602L12.2222 8.66602L13.2222 8.95935Z"
-              stroke="#6F6F6F" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M7 21.5h10c2.5 0 3.5-1 3.5-3.5v-12c0-2.5-1-3.5-3.5-3.5H7C4.5 2.5 3.5 3.5 3.5 6v12c0 2.5 1 3.5 3.5 3.5Z" stroke="#6F6F6F" stroke-width="2.12" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M8 6.5h8c.6 0 1 .4 1 1v1.5c0 .6-.4 1-1 1H8c-.6 0-1-.4-1-1V7.5c0-.6.4-1 1-1Z" stroke="#6F6F6F" stroke-width="2.12" stroke-linecap="round" stroke-linejoin="round" /><path d="M8.2 14h.01M12 14h.01M15.8 14h.01M8.2 17.5h.01M12 17.5h.01M15.8 17.5h.01" stroke="#6F6F6F" stroke-width="3.11" stroke-linecap="round" stroke-linejoin="round" /></svg>
           <span>تسعيرات المناقصات</span>
         </a>
 
@@ -554,15 +505,16 @@
       <div class="page-breadcrumb">
         <h2 class="active">تسعير المناقصات</h2>
       </div>
-      <span class="cd-chip" id="tpAllowance">المتاح اليوم: 3 من 3</span>
-      <button type="button" class="outline-primary-gray bordered-40 fz-10 d-flex align-items-center gap-10">
+      <span class="cd-chip" id="tpAllowance">المستخدم اليوم: 1 من 3 — توقيت السعودية</span>
+      <button type="button" data-video-help class="outline-primary-gray bordered-40 fz-10 d-flex align-items-center gap-10">
         <span>فيديو شرح</span>
         <img src="images/play-cricle.svg" alt="فيديو شرح">
       </button>
     </div>
 
     <form class="d-none" id="tpAntiforgery" method="get" action=""></form>
-    <div class="info-note warning mb-4 d-none" id="tpMessage" role="alert"></div>
+    <div id="tpMessageHome"></div>
+    <div class="info-note mb-4 d-none tp-message" id="tpMessage" role="alert"></div>
     <div class="tender-card p-4 text-center fz-14 text-gray mb-4 d-none" id="tpLoading">جارٍ تحميل تسعيراتك…</div>
     <div class="dash-widget sm-0 p-lg-4 spg-root" id="tpWorkspace" data-flow-history-sidebar>
       <div class="row g-lg-4">
@@ -583,7 +535,7 @@
                     <img src="images/folder-open.svg" alt="">
                   </span>
                   <span class="spg-projects-mobile-select-label text-truncate flex-grow-1 black-text fz-14 fw-medium"
-                    data-history-label>أجهزة شبكات وملحقاتها</span>
+                    data-history-label>تسعيراتك السابقة</span>
                   <span class="spg-projects-mobile-select-chevron flex-shrink-0" aria-hidden="true">
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="9" viewBox="0 0 16 9" fill="none">
                       <path
@@ -594,7 +546,7 @@
                   </span>
                 </button>
               </div>
-              <button type="button" class="btn-base btn-main fw-medium fz-14 flex-shrink-0" data-bs-toggle="modal"
+              <button type="button" class="t-btn t-btn--strong" data-bs-toggle="modal"
                 data-bs-target="#tpQuoteRequestModal">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16" fill="none"
                   aria-hidden="true">
@@ -608,8 +560,8 @@
             </div>
             <div class="support-chats flex-grow-1 spg-projects-dropdown-panel" data-history-dropdown
               aria-hidden="true">
-              <p class="fz-12 text-gray mb-3 tp-sidebar-current-tender text-start">المناقصة الحالية: <span
-                  class="black-text fw-medium">توريد وتجهيز البنية التقنية</span></p>
+              <p class="fz-12 text-gray mb-3 tp-sidebar-current-tender text-start d-none" id="tpCurrentTender">المناقصة الحالية: <span
+                  class="black-text fw-medium" id="tpCurrentTenderName"></span></p>
               <div class="search-box w-100 position-relative mb-3">
                 <input type="search" class="form-control" placeholder="البحث في الطلبات" id="tpHistorySearch" name="pricing-history-search"
                   autocomplete="off" />
@@ -624,69 +576,7 @@
                   </svg>
                 </span>
               </div>
-              <div data-history-list>
-              <div class="black-text fw-medium fz-12 mb-2">اليوم</div>
-              <div class="chat-list d-flex flex-column gap-2 mb-3">
-                <a class="chat-item d-flex align-items-center gap-12 w-100 text-decoration-none">
-                  <div class="w-100 text-start min-w-0">
-                    <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
-                      <span class="ticket-id text-truncate fz-14 black-text">توريد وتجهيز البنية التقنية</span>
-                      <span class="sm-ele fz-10 bordered-8 text-nowrap badge-success">مكتمل</span>
-                    </div>
-                    <div class="fz-10 text-gray chat-preview text-truncate">اكتمل · 10 أكتوبر 2025</div>
-                  </div>
-                </a>
-                <a class="chat-item d-flex align-items-center gap-12 w-100 text-decoration-none active"
-                  aria-current="true">
-                  <div class="w-100 text-start min-w-0">
-                    <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
-                      <span class="ticket-id text-truncate fz-14 black-text">أجهزة شبكات وملحقاتها</span>
-                      <span class="sm-ele fz-10 bordered-8 text-nowrap prim-opacity-outlined">قيد التنفيذ</span>
-                    </div>
-                    <div class="fz-10 text-gray chat-preview text-truncate">قيد التنفيذ · 10 أكتوبر 2025</div>
-                  </div>
-                </a>
-              </div>
-              <div class="black-text fw-medium fz-12 mb-2">هذا الأسبوع</div>
-              <div class="chat-list d-flex flex-column gap-2">
-                <a class="chat-item d-flex align-items-center gap-12 w-100 text-decoration-none">
-                  <div class="w-100 text-start min-w-0">
-                    <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
-                      <span class="ticket-id text-truncate fz-14 black-text">مشروع تشغيل وصيانة</span>
-                      <span class="sm-ele fz-10 bordered-8 text-nowrap badge-success">مكتمل</span>
-                    </div>
-                    <div class="fz-10 text-gray chat-preview text-truncate">اكتمل · 8 أكتوبر 2025</div>
-                  </div>
-                </a>
-                <a class="chat-item d-flex align-items-center gap-12 w-100 text-decoration-none">
-                  <div class="w-100 text-start min-w-0">
-                    <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
-                      <span class="ticket-id text-truncate fz-14 black-text">توريد أجهزة حاسب</span>
-                      <span class="sm-ele fz-10 bordered-8 text-nowrap prim-opacity-outlined">قيد التنفيذ</span>
-                    </div>
-                    <div class="fz-10 text-gray chat-preview text-truncate">قيد التنفيذ · 7 أكتوبر 2025</div>
-                  </div>
-                </a>
-                <a class="chat-item d-flex align-items-center gap-12 w-100 text-decoration-none">
-                  <div class="w-100 text-start min-w-0">
-                    <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
-                      <span class="ticket-id text-truncate fz-14 black-text">توريد أجهزة حاسب</span>
-                      <span class="sm-ele fz-10 bordered-8 text-nowrap prim-opacity-outlined">قيد التنفيذ</span>
-                    </div>
-                    <div class="fz-10 text-gray chat-preview text-truncate">قيد التنفيذ · 6 أكتوبر 2025</div>
-                  </div>
-                </a>
-                <a class="chat-item d-flex align-items-center gap-12 w-100 text-decoration-none">
-                  <div class="w-100 text-start min-w-0">
-                    <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
-                      <span class="ticket-id text-truncate fz-14 black-text">توريد أجهزة حاسب</span>
-                      <span class="sm-ele fz-10 bordered-8 text-nowrap prim-opacity-outlined">قيد التنفيذ</span>
-                    </div>
-                    <div class="fz-10 text-gray chat-preview text-truncate">قيد التنفيذ · 5 أكتوبر 2025</div>
-                  </div>
-                </a>
-              </div>
-              </div>
+              <div data-history-list id="tpHistoryList"></div>
             </div>
           </div>
         </aside>
@@ -696,15 +586,7 @@
               <div class="tender-card p-3 p-lg-4 d-flex flex-column min-h-spg-main" id="tpMainPanel">
                 <div class="text-center mb-3 mb-lg-4">
                   <span class="badge-opacity-prim fz-12 mb-3 d-inline-flex align-items-center gap-2">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 16 16" fill="none"
-                      aria-hidden="true">
-                      <path d="M8 1.2L9.05 5.45L13.3 6.5L9.05 7.55L8 11.8L6.95 7.55L2.7 6.5L6.95 5.45L8 1.2Z"
-                        fill="currentColor" />
-                      <path d="M13.2 2.1L13.65 3.55L15.1 4L13.65 4.45L13.2 5.9L12.75 4.45L11.3 4L12.75 3.555L13.2 2.1Z"
-                        fill="currentColor" opacity="0.85" />
-                      <path d="M3.4 10.8L3.75 11.85L4.8 12.2L3.75 12.55L3.4 13.6L3.05 12.55L2 12.2L3.05 11.85L3.4 10.8Z"
-                        fill="currentColor" opacity="0.85" />
-                    </svg>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M7 21.5h10c2.5 0 3.5-1 3.5-3.5v-12c0-2.5-1-3.5-3.5-3.5H7C4.5 2.5 3.5 3.5 3.5 6v12c0 2.5 1 3.5 3.5 3.5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M8 6.5h8c.6 0 1 .4 1 1v1.5c0 .6-.4 1-1 1H8c-.6 0-1-.4-1-1V7.5c0-.6.4-1 1-1Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M8.2 14h.01M12 14h.01M15.8 14h.01M8.2 17.5h.01M12 17.5h.01M15.8 17.5h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" /></svg>
                     تسعير المناقصات
                   </span>
                   <h3 class="black-text fw-medium mb-3">مرحبًا بك — خطّط لتسعير مناقصتك بثقة</h3>
@@ -762,15 +644,16 @@
                 <div class="tender-card p-3 p-lg-4 bg-white mx-auto tp-welcome-name-card mb-0">
                   <label class="form-label" for="tpTenderName">اسم المناقصة</label>
                   <input type="text" class="form-control" id="tpTenderName" name="tp_tender_name"
-                    placeholder="مثال: توريد وتجهيز البنية التقنية لمقر الوزارة" autocomplete="off" />
+                    placeholder="مثال: توريد وتجهيز البنية التقنية لمقر الوزارة" autocomplete="off" aria-describedby="tpTenderNameError" />
+                  <div class="invalid-feedback" id="tpTenderNameError">اكتب اسم المناقصة أولاً.</div>
                 </div>
                 <div class="d-flex align-items-center justify-content-end gap-3 mt-4 pt-3 spg-wizard-actions">
-                  <a href="#tp-step-1" class="btn-main btn-primary h-44 fz-14">بدء طلب التسعير <svg
+                  <a href="#tp-step-1" class="t-btn t-btn--primary t-btn--next" id="tpWelcomeStart">بدء طلب التسعير <svg
                       xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 21 21" fill="none"
                       aria-hidden="true">
-                      <path d="M8.47485 15.5583L3.41652 10.5L8.47485 5.44165" stroke="#fff" stroke-width="1.5"
+                      <path d="M8.47485 15.5583L3.41652 10.5L8.47485 5.44165" stroke="currentColor" stroke-width="1.5"
                         stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
-                      <path opacity="0.4" d="M17.583 10.5H3.55801" stroke="#fff" stroke-width="1.5"
+                      <path opacity="0.4" d="M17.583 10.5H3.55801" stroke="currentColor" stroke-width="1.5"
                         stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
                     </svg></a>
                 </div>
@@ -778,9 +661,6 @@
             </section>
             <section id="tp-step-1" class="tp-flow-panel">
               <div class="tender-card p-3 p-lg-4 d-flex flex-column min-h-spg-main">
-                <div class="mb-4">
-                  <a href="#tp-welcome" class="btn-main btn-primary-outline fz-12 h-36">العودة للبداية</a>
-                </div>
                 <div class="tender-card p-3 mb-4 bg-white">
                   <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
                     <span class="fz-12 text-gray">الخطوة 1 من 6</span>
@@ -803,7 +683,7 @@
                   <h4 class="black-text fz-16 fw-medium text-center mb-4">كيف تريد إدخال بنود المناقصة؟</h4>
                   <div class="row g-3 g-lg-4">
                     <div class="col-12">
-                      <a href="#tp-step-2"
+                      <a href="#tp-step-2" data-tp-source="files"
                         class="service-choice-card stat-card spg-path-card w-100 border-0 text-end d-flex align-items-center gap-3 text-decoration-none">
                         <div class="service-choice-icon bell">
                           <img src="images/document-download.svg" alt="" width="24" height="24">
@@ -816,7 +696,7 @@
                       </a>
                     </div>
                     <div class="col-12">
-                      <a href="#tp-step-manual"
+                      <a href="#tp-step-manual" data-tp-source="manual"
                         class="service-choice-card stat-card spg-path-card w-100 border-0 text-end d-flex align-items-center gap-3 text-decoration-none">
                         <div class="service-choice-icon crown">
                           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 22 22" fill="none"
@@ -841,9 +721,6 @@
             </section>
             <section id="tp-step-2" class="tp-flow-panel">
               <div class="tender-card p-3 p-lg-4 d-flex flex-column min-h-spg-main">
-                <div class="mb-4">
-                  <a href="#tp-welcome" class="btn-main btn-primary-outline fz-12 h-36">العودة للبداية</a>
-                </div>
                 <div class="tender-card p-3 mb-4 bg-white">
                   <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
                     <span class="fz-12 text-gray">الخطوة 2 من 6</span>
@@ -868,17 +745,27 @@
                       <h6 class="black-text fw-medium text-start mb-2">مصدر البنود</h6>
                       <p class="fz-14 text-gray text-start mb-4">ارفع ملفات المناقصة لاستخراج جدول البنود
                         والمواصفات تلقائياً.</p>
-                      <div class="upload-container mb-4">
-                        <div class="upload-box">
-                          <div class="upload-icon"><img src="images/document-download.svg" alt=""></div>
-                          <div class="d-flex flex-column gap-10">
-                            <div class="upload-title fz-10 black-text">أضف جدول الكميات أو كراسة الشروط</div>
-                            <div class="upload-subtitle fz-9 text-gray">PDF · XLSX · DOCX · PNG · JPG</div>
-                          </div>
-                        </div>
+                      <div class="mb-3">
+                        <label class="form-label" for="tpFileKind">نوع الملفات</label>
+                        <select class="form-select" id="tpFileKind" name="file_kind">
+                          <option value="BOQ" selected>جدول كميات</option>
+                          <option value="Specs">كراسة شروط تتضمن جدول كميات</option>
+                        </select>
                       </div>
-                      <h6 class="black-text mb-3 d-flex align-items-center gap-2 flex-wrap">الملفات المرفوعة<span
-                          class="tp-heading-count ff-onest" aria-label="2 ملفات">2</span></h6>
+                      <div class="upload-container mb-4">
+                        <label class="upload-box tp-upload-box" id="tpUploadBox">
+                          <span class="upload-icon"><img src="images/document-download.svg" alt=""></span>
+                          <span class="d-flex flex-column gap-1">
+                            <span class="upload-title fz-12 black-text">أضف جدول الكميات أو كراسة الشروط</span>
+                            <span class="upload-subtitle fz-10 text-gray" dir="ltr">PDF · XLSX · XLS · CSV · DOCX · PNG · JPG · WEBP</span>
+                            <span class="fz-10 text-gray">حتى 10 ملفات، 30 ميجابايت لكل ملف</span>
+                          </span>
+                          <input type="file" class="visually-hidden" id="tpFileInput" multiple
+                            accept=".pdf,.xlsx,.xls,.csv,.docx,.png,.jpg,.jpeg,.webp">
+                        </label>
+                      </div>
+                      <h6 id="tpFilesHeading" class="black-text mb-3 d-flex align-items-center gap-2 flex-wrap">الملفات المرفوعة<span
+                          class="tp-heading-count ff-onest" id="tpFilesCount">0</span></h6>
                       <div class="table-container mb-0">
                         <div class="table-responsive">
                           <table class="table table-bordered align-middle competition-table">
@@ -892,46 +779,7 @@
                                 <th class="text-center">الإجراءات</th>
                               </tr>
                             </thead>
-                            <tbody>
-                              <tr>
-                                <td data-label="اسم الملف"><span class="black-text fw-medium">جدول الكميات</span></td>
-                                <td data-label="الملف">
-                                  <div class="d-flex align-items-center gap-2"><span class="sm-logo"><img
-                                        src="images/document-normal.svg" alt=""></span><span class="fz-12 black-text"
-                                      dir="ltr">جدول_الكميات_المرحلة_الأولى.xlsx</span></div>
-                                </td>
-                                <td data-label="نوع الملف"><span class="fz-12 text-gray">XLSX</span></td>
-                                <td data-label="الحجم"><span class="fz-12 black-text" dir="ltr">860 KB</span></td>
-                                <td data-label="الحالة"><span
-                                    class="sm-ele fz-10 bordered-8 text-nowrap prim-opacity-outlined">جاهز
-                                    للتحليل</span>
-                                </td>
-                                <td data-label="الإجراءات">
-                                  <div class="d-flex justify-content-center"><button type="button"
-                                      class="icon-container gray-outline-btn" aria-label="حذف"><img
-                                        src="images/trash.svg" alt=""></button></div>
-                                </td>
-                              </tr>
-                              <tr>
-                                <td data-label="اسم الملف"><span class="black-text fw-medium">كراسة الشروط</span></td>
-                                <td data-label="الملف">
-                                  <div class="d-flex align-items-center gap-2"><span class="sm-logo"><img
-                                        src="images/document-normal.svg" alt=""></span><span class="fz-12 black-text"
-                                      dir="ltr">كراسة_الشروط_الفنية.pdf</span></div>
-                                </td>
-                                <td data-label="نوع الملف"><span class="fz-12 text-gray">PDF</span></td>
-                                <td data-label="الحجم"><span class="fz-12 black-text" dir="ltr">2.4 MB</span></td>
-                                <td data-label="الحالة"><span
-                                    class="sm-ele fz-10 bordered-8 text-nowrap prim-opacity-outlined">جاهز
-                                    للتحليل</span>
-                                </td>
-                                <td data-label="الإجراءات">
-                                  <div class="d-flex justify-content-center"><button type="button"
-                                      class="icon-container gray-outline-btn" aria-label="حذف"><img
-                                        src="images/trash.svg" alt=""></button></div>
-                                </td>
-                              </tr>
-                            </tbody>
+                            <tbody id="tpFilesBody"></tbody>
                           </table>
                         </div>
                       </div>
@@ -943,23 +791,22 @@
                       <ul class="fz-14 text-gray mb-0 ps-3">
                         <li class="mb-2">تحليل الملفات واستخراج البنود.</li>
                         <li class="mb-2">مراجعة البيانات قبل التسعير.</li>
-                        <li>دعم دمج أكثر من ملف في طلب واحد.</li>
+                        <li>دمج الملفات مع تمييز البنود المحتمل تكرارها.</li>
                       </ul>
                     </div>
-                    <a href="#tp-step-3" class="btn-main btn-primary h-44 fz-14 text-center w-100">استخراج
-                      البنود <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 21 21"
+                    <button type="button" class="t-btn t-btn--primary t-btn--block t-btn--next" id="tpExtract"><span id="tpExtractLabel">استخراج البنود</span> <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 21 21"
                         fill="none" aria-hidden="true">
-                        <path d="M8.47485 15.5583L3.41652 10.5L8.47485 5.44165" stroke="#fff" stroke-width="1.5"
+                        <path d="M8.47485 15.5583L3.41652 10.5L8.47485 5.44165" stroke="currentColor" stroke-width="1.5"
                           stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
-                        <path opacity="0.4" d="M17.583 10.5H3.55801" stroke="#fff" stroke-width="1.5"
+                        <path opacity="0.4" d="M17.583 10.5H3.55801" stroke="currentColor" stroke-width="1.5"
                           stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
-                      </svg></a>
+                      </svg></button>
                     <div class="tender-card p-3 bg-white">
                       <div class="d-flex gap-2 align-items-start">
                         <img src="images/shield-tick.svg" width="20" height="20" alt="" class="mt-1">
                         <div>
                           <h6 class="fz-14 black-text mb-1">نصيحة تقنية</h6>
-                          <p class="fz-12 text-gray mb-0">كلما كانت الملفات أوضح، زادت دقة استخراج البنود.</p>
+                          <p class="fz-12 text-gray mb-0">كلما كانت الملفات أوضح، زادت دقة استخراج البنود. يمكنك مراجعة البنود وتعديلها قبل بدء التسعير.</p>
                         </div>
                       </div>
                     </div>
@@ -967,20 +814,20 @@
                 </div>
                 <div
                   class="d-flex align-items-center justify-content-between gap-3 mt-auto pt-3 spg-wizard-actions">
-                  <a href="#tp-step-1" class="btn-main outline-primary-gray fz-14 fw-medium"><svg
+                  <a href="#tp-step-1" class="t-btn t-btn--secondary t-btn--back"><svg
                       xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"
                       aria-hidden="true">
-                      <path d="M12.025 15.0586L17.0833 10.0002L12.025 4.94189" stroke="#6BAFB8" stroke-width="1.5"
+                      <path d="M12.025 15.0586L17.0833 10.0002L12.025 4.94189" stroke="currentColor" stroke-width="1.5"
                         stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
-                      <path opacity="0.4" d="M2.91667 10H16.9417" stroke="#6BAFB8" stroke-width="1.5"
+                      <path opacity="0.4" d="M2.91667 10H16.9417" stroke="currentColor" stroke-width="1.5"
                         stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
                     </svg> السابق</a>
-                  <a href="#tp-step-3" class="btn-main btn-primary h-44 fz-14">مراجعة البنود <svg
+                  <a href="#tp-step-3" class="t-btn t-btn--primary t-btn--next" id="tpToReview">مراجعة البنود <svg
                       xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 21 21" fill="none"
                       aria-hidden="true">
-                      <path d="M8.47485 15.5583L3.41652 10.5L8.47485 5.44165" stroke="#fff" stroke-width="1.5"
+                      <path d="M8.47485 15.5583L3.41652 10.5L8.47485 5.44165" stroke="currentColor" stroke-width="1.5"
                         stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
-                      <path opacity="0.4" d="M17.583 10.5H3.55801" stroke="#fff" stroke-width="1.5"
+                      <path opacity="0.4" d="M17.583 10.5H3.55801" stroke="currentColor" stroke-width="1.5"
                         stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
                     </svg></a>
                 </div>
@@ -989,7 +836,7 @@
             <section id="tp-step-manual" class="tp-flow-panel">
               <div class="tender-card p-3 p-lg-4 d-flex flex-column min-h-spg-main">
                 <div class="mb-4">
-                  <a href="#tp-welcome" class="btn-main btn-primary-outline fz-12 h-36">العودة للبداية</a>
+                  <a href="#tp-welcome" class="t-btn t-btn--secondary t-btn--sm"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="flex-shrink-0"><path d="M9.5 3.3 4.3 7.4C3.4 8.1 3 9.200 3 10.300V17c0 2.500 1.500 4 4 4h10c2.500 0 4-1.500 4-4v-6.700c0-1.100-.5-2.200-1.300-2.900l-5.200-4.100c-1.500-1.100-3.500-1.100-5 0Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.45" d="M12 17.500v-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg> العودة للبداية</a>
                 </div>
                 <div class="tender-card p-3 mb-4 bg-white">
                   <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
@@ -1013,7 +860,7 @@
                 <p class="fz-14 text-gray text-start mb-4">أدخل بيانات البند ثم احفظها؛ ستظهر في جدول البنود أدناه
                   قبل متابعة التسعير الذكي.</p>
                 <div class="tender-card p-3 p-lg-4 mb-4 bg-white spg-collection-form-card" id="tpManualItemFormCard">
-                  <form class="tp-manual-item-form" action="#" method="get">
+                  <form class="tp-manual-item-form" id="tpManualItemForm" action="#" method="get" novalidate>
                     <div class="row g-3">
                       <div class="col-6 col-md-3">
                         <label class="form-label" for="tpManualNum">رقم البند</label>
@@ -1023,7 +870,8 @@
                       <div class="col-6 col-md-3">
                         <label class="form-label" for="tpManualName">اسم البند</label>
                         <input type="text" class="form-control" id="tpManualName" name="item_name"
-                          placeholder="مثال: توريد وتركيب مكيفات سبليت" autocomplete="off" />
+                          placeholder="مثال: توريد وتركيب مكيفات سبليت" autocomplete="off" aria-describedby="tpManualNameError" />
+                        <div class="invalid-feedback" id="tpManualNameError">اكتب اسم البند.</div>
                       </div>
                       <div class="col-6 col-md-3">
                         <label class="form-label" for="tpManualUnit">الوحدة</label>
@@ -1042,19 +890,19 @@
                       </div>
                     </div>
                     <div class="d-flex justify-content-end mt-3" id="tpManualFormPrimaryActions">
-                      <button type="button" class="btn-main btn-primary h-41 fw-medium fz-14" id="tpManualSaveNew">حفظ وإضافة للقائمة</button>
+                      <button type="submit" class="t-btn t-btn--primary" id="tpManualSaveNew">حفظ وإضافة للقائمة</button>
                     </div>
                   </form>
                   <div class="d-none flex-wrap align-items-center gap-3 mt-3 pt-3 border-top border-light"
                     id="tpManualEditActions">
                     <span class="fz-12 text-gray flex-grow-1">تعديل بند محفوظ</span>
-                    <button type="button" class="btn-main btn-primary-outline fz-12 h-36" id="tpManualEditCancel">إلغاء</button>
-                    <button type="button" class="btn-main btn-primary fz-12 h-36" id="tpManualEditSave">حفظ التعديل</button>
+                    <button type="button" class="t-btn t-btn--secondary t-btn--sm" id="tpManualEditCancel">إلغاء</button>
+                    <button type="button" class="t-btn t-btn--primary t-btn--sm" id="tpManualEditSave">حفظ التعديل</button>
                   </div>
                   <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3 mt-4 pt-4 brd-top">
                     <h6 class="black-text mb-0">جدول البنود</h6>
                     <span class="gray-outline-btn lg-btn fz-12 p-12">إجمالي البنود: <span
-                        class="ff-onest fw-medium black-text ms-1" id="tpManualItemsCount">3</span></span>
+                        class="ff-onest fw-medium black-text ms-1" id="tpManualItemsCount">0</span></span>
                   </div>
                   <div class="table-container mb-3">
                     <div class="table-responsive">
@@ -1069,89 +917,27 @@
                             <th class="text-center">الإجراءات</th>
                           </tr>
                         </thead>
-                        <tbody id="tpManualItemsTableBody">
-                          <tr>
-                            <td data-label="رقم البند"><span class="ff-onest fw-medium black-text">001</span></td>
-                            <td data-label="اسم البند"><span class="black-text fw-medium">توريد وتركيب مكيفات سبليت 18
-                                وحدة</span></td>
-                            <td data-label="المواصفات"><span class="text-gray fz-12 ellipse-text">تبرياد 18000 BTU مع
-                                توصيلات معتمدة.</span></td>
-                            <td data-label="الوحدة">حبة</td>
-                            <td data-label="الكمية"><span class="ff-onest fw-medium black-text">12</span></td>
-                            <td data-label="الإجراءات">
-                              <div class="d-flex justify-content-center gap-12">
-                                <button type="button" class="icon-container gray-outline-btn tp-manual-item-edit"
-                                  aria-label="تعديل"><img src="images/edit-pen.svg"
-                                    alt=""></button>
-                                <button type="button" class="icon-container gray-outline-btn" aria-label="نسخ"><img
-                                    src="images/document-normal.svg" alt=""></button>
-                                <button type="button" class="icon-container gray-outline-btn" aria-label="حذف"><img
-                                    src="images/trash.svg" alt=""></button>
-                              </div>
-                            </td>
-                          </tr>
-                          <tr>
-                            <td data-label="رقم البند"><span class="ff-onest fw-medium black-text">002</span></td>
-                            <td data-label="اسم البند"><span class="black-text fw-medium">توريد أثاث مكتبي — كراسي
-                                هيدروليك</span></td>
-                            <td data-label="المواصفات"><span class="text-gray fz-12 ellipse-text">مقاعد مكتب قابلة
-                                للتعديل
-                                مع دعم قطني.</span></td>
-                            <td data-label="الوحدة">حبة</td>
-                            <td data-label="الكمية"><span class="ff-onest fw-medium black-text">25</span></td>
-                            <td data-label="الإجراءات">
-                              <div class="d-flex justify-content-center gap-12">
-                                <button type="button" class="icon-container gray-outline-btn tp-manual-item-edit"
-                                  aria-label="تعديل"><img src="images/edit-pen.svg"
-                                    alt=""></button>
-                                <button type="button" class="icon-container gray-outline-btn" aria-label="نسخ"><img
-                                    src="images/document-normal.svg" alt=""></button>
-                                <button type="button" class="icon-container gray-outline-btn" aria-label="حذف"><img
-                                    src="images/trash.svg" alt=""></button>
-                              </div>
-                            </td>
-                          </tr>
-                          <tr>
-                            <td data-label="رقم البند"><span class="ff-onest fw-medium black-text">003</span></td>
-                            <td data-label="اسم البند"><span class="black-text fw-medium">توريد وتركيب نقاط شبكة</span>
-                            </td>
-                            <td data-label="المواصفات"><span class="text-gray fz-12 ellipse-text">Gigabit مع توصيلات
-                                معتمدة.</span></td>
-                            <td data-label="الوحدة">عدد</td>
-                            <td data-label="الكمية"><span class="ff-onest fw-medium black-text">48</span></td>
-                            <td data-label="الإجراءات">
-                              <div class="d-flex justify-content-center gap-12">
-                                <button type="button" class="icon-container gray-outline-btn tp-manual-item-edit"
-                                  aria-label="تعديل"><img src="images/edit-pen.svg"
-                                    alt=""></button>
-                                <button type="button" class="icon-container gray-outline-btn" aria-label="نسخ"><img
-                                    src="images/document-normal.svg" alt=""></button>
-                                <button type="button" class="icon-container gray-outline-btn" aria-label="حذف"><img
-                                    src="images/trash.svg" alt=""></button>
-                              </div>
-                            </td>
-                          </tr>
-                        </tbody>
+                        <tbody id="tpManualItemsTableBody"></tbody>
                       </table>
                     </div>
                   </div>
                 </div>
                 <div
                   class="d-flex align-items-center justify-content-between gap-3 mt-auto pt-3 spg-wizard-actions">
-                  <a href="#tp-step-1" class="btn-main outline-primary-gray fz-14 fw-medium"><svg
+                  <a href="#tp-step-1" class="t-btn t-btn--secondary t-btn--back"><svg
                       xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"
                       aria-hidden="true">
-                      <path d="M12.025 15.0586L17.0833 10.0002L12.025 4.94189" stroke="#6BAFB8" stroke-width="1.5"
+                      <path d="M12.025 15.0586L17.0833 10.0002L12.025 4.94189" stroke="currentColor" stroke-width="1.5"
                         stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
-                      <path opacity="0.4" d="M2.91667 10H16.9417" stroke="#6BAFB8" stroke-width="1.5"
+                      <path opacity="0.4" d="M2.91667 10H16.9417" stroke="currentColor" stroke-width="1.5"
                         stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
                     </svg> السابق</a>
-                  <a href="#tp-step-4-manual" class="btn-main btn-primary h-44 fz-14">ابدأ التسعير الذكي <svg
+                  <a href="#tp-step-4-manual" class="t-btn t-btn--strong t-btn--next" data-tp-start>ابدأ التسعير الذكي <svg
                       xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 21 21" fill="none"
                       aria-hidden="true">
-                      <path d="M8.47485 15.5583L3.41652 10.5L8.47485 5.44165" stroke="#fff" stroke-width="1.5"
+                      <path d="M8.47485 15.5583L3.41652 10.5L8.47485 5.44165" stroke="currentColor" stroke-width="1.5"
                         stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
-                      <path opacity="0.4" d="M17.583 10.5H3.55801" stroke="#fff" stroke-width="1.5"
+                      <path opacity="0.4" d="M17.583 10.5H3.55801" stroke="currentColor" stroke-width="1.5"
                         stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
                     </svg></a>
                 </div>
@@ -1159,9 +945,6 @@
             </section>
             <section id="tp-step-3" class="tp-flow-panel">
               <div class="tender-card p-3 p-lg-4 d-flex flex-column min-h-spg-main">
-                <div class="mb-4">
-                  <a href="#tp-welcome" class="btn-main btn-primary-outline fz-12 h-36">العودة للبداية</a>
-                </div>
                 <div class="tender-card p-3 mb-4 bg-white">
                   <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
                     <span class="fz-12 text-gray">الخطوة 3 من 6</span>
@@ -1181,23 +964,15 @@
                   </div>
                 </div>
                 <div class="tender-card p-3 p-lg-4 mb-4 bg-white">
-                  <div class="d-flex flex-wrap justify-content-between gap-3 mb-3">
+                  <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
                     <div>
-                      <h6 class="black-text fw-medium text-start mb-2">مراجعة البنود</h6>
-                      <p class="fz-14 text-gray text-start mb-0">راجع البنود والكميات المستخرجة وعدّل أي بيانات
-                        قبل التسعير.</p>
+                      <h6 class="black-text fw-medium text-start mb-2 d-flex align-items-center gap-2">جدول بنود المناقصة<span
+                          class="tp-heading-count ff-onest" id="tpReviewCount">0</span></h6>
+                      <p class="fz-14 text-gray text-start mb-0">راجع المواصفات والوحدة والكمية؛ يمكنك إضافة البنود وتعديلها أو نسخها أو حذفها.</p>
                     </div>
-                    <span class="gray-outline-btn lg-btn fz-12 p-12">إجمالي البنود: <span
-                        class="ff-onest fw-medium black-text ms-1">3</span></span>
+                    <button type="button" class="t-btn t-btn--primary" id="tpAddItem"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="flex-shrink-0"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg> إضافة بند</button>
                   </div>
-                  <div class="tender-card p-3 mb-4 prim-opacity-outlined">
-                    <p class="fz-14 black-text mb-0">تم استخراج <span class="fw-medium">3</span> بنود بنجاح.</p>
-                  </div>
-                  <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
-                    <h6 class="black-text mb-0">جدول البنود</h6>
-                    <button type="button" class="btn-main btn-primary h-41 fw-medium fz-14" data-bs-toggle="modal"
-                      data-bs-target="#tpAddItemModal">+ إضافة بند</button>
-                  </div>
+                  <div class="info-note warning mb-4 d-none" id="tpDuplicateNote">البنود المعلّمة قد تتكرر بين الملفات. راجعها واحذف التكرار إن وجد؛ لم نحذف أي بند تلقائياً.</div>
                   <div class="table-container mb-3">
                     <div class="table-responsive">
                       <table class="table table-bordered align-middle competition-table">
@@ -1211,90 +986,27 @@
                             <th class="text-center">الإجراءات</th>
                           </tr>
                         </thead>
-                        <tbody>
-                          <tr>
-                            <td data-label="رقم البند"><span class="ff-onest fw-medium black-text">001</span></td>
-                            <td data-label="اسم البند"><span class="black-text fw-medium">توريد وتركيب مكيفات سبليت 18
-                                وحدة</span></td>
-                            <td data-label="المواصفات"><span class="text-gray fz-12 ellipse-text">تبرياد 18000 BTU مع
-                                توصيلات معتمدة.</span></td>
-                            <td data-label="الوحدة">حبة</td>
-                            <td data-label="الكمية"><span class="ff-onest fw-medium black-text">12</span></td>
-                            <td data-label="الإجراءات">
-                              <div class="d-flex justify-content-center gap-12">
-                                <button type="button" class="icon-container gray-outline-btn" data-bs-toggle="modal"
-                                  data-bs-target="#tpEditItemModal" aria-label="تعديل"><img src="images/edit-pen.svg"
-                                    alt=""></button>
-                                <button type="button" class="icon-container gray-outline-btn" aria-label="نسخ"><img
-                                    src="images/document-normal.svg" alt=""></button>
-                                <button type="button" class="icon-container gray-outline-btn" aria-label="حذف"><img
-                                    src="images/trash.svg" alt=""></button>
-                              </div>
-                            </td>
-                          </tr>
-                          <tr>
-                            <td data-label="رقم البند"><span class="ff-onest fw-medium black-text">002</span></td>
-                            <td data-label="اسم البند"><span class="black-text fw-medium">توريد أثاث مكتبي — كراسي
-                                هيدروليك</span></td>
-                            <td data-label="المواصفات"><span class="text-gray fz-12 ellipse-text">مقاعد مكتب قابلة
-                                للتعديل
-                                مع دعم قطني.</span></td>
-                            <td data-label="الوحدة">حبة</td>
-                            <td data-label="الكمية"><span class="ff-onest fw-medium black-text">25</span></td>
-                            <td data-label="الإجراءات">
-                              <div class="d-flex justify-content-center gap-12">
-                                <button type="button" class="icon-container gray-outline-btn" data-bs-toggle="modal"
-                                  data-bs-target="#tpEditItemModal" aria-label="تعديل"><img src="images/edit-pen.svg"
-                                    alt=""></button>
-                                <button type="button" class="icon-container gray-outline-btn" aria-label="نسخ"><img
-                                    src="images/document-normal.svg" alt=""></button>
-                                <button type="button" class="icon-container gray-outline-btn" aria-label="حذف"><img
-                                    src="images/trash.svg" alt=""></button>
-                              </div>
-                            </td>
-                          </tr>
-                          <tr>
-                            <td data-label="رقم البند"><span class="ff-onest fw-medium black-text">003</span></td>
-                            <td data-label="اسم البند"><span class="black-text fw-medium">توريد وتركيب نقاط شبكة</span>
-                            </td>
-                            <td data-label="المواصفات"><span class="text-gray fz-12 ellipse-text">Gigabit مع توصيلات
-                                معتمدة.</span></td>
-                            <td data-label="الوحدة">عدد</td>
-                            <td data-label="الكمية"><span class="ff-onest fw-medium black-text">48</span></td>
-                            <td data-label="الإجراءات">
-                              <div class="d-flex justify-content-center gap-12">
-                                <button type="button" class="icon-container gray-outline-btn" data-bs-toggle="modal"
-                                  data-bs-target="#tpEditItemModal" aria-label="تعديل"><img src="images/edit-pen.svg"
-                                    alt=""></button>
-                                <button type="button" class="icon-container gray-outline-btn" aria-label="نسخ"><img
-                                    src="images/document-normal.svg" alt=""></button>
-                                <button type="button" class="icon-container gray-outline-btn" aria-label="حذف"><img
-                                    src="images/trash.svg" alt=""></button>
-                              </div>
-                            </td>
-                          </tr>
-                        </tbody>
+                        <tbody id="tpReviewBody"></tbody>
                       </table>
                     </div>
                   </div>
-                  <p class="fz-12 text-gray mb-0">تأكد من مراجعة البنود المظللة؛ قد تكون بياناتها غير مكتملة.</p>
                 </div>
                 <div
                   class="d-flex align-items-center justify-content-between gap-3 mt-auto pt-3 spg-wizard-actions">
-                  <a href="#tp-step-2" class="btn-main outline-primary-gray fz-14 fw-medium"><svg
+                  <a href="#tp-step-1" class="t-btn t-btn--secondary t-btn--back"><svg
                       xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"
                       aria-hidden="true">
-                      <path d="M12.025 15.0586L17.0833 10.0002L12.025 4.94189" stroke="#6BAFB8" stroke-width="1.5"
+                      <path d="M12.025 15.0586L17.0833 10.0002L12.025 4.94189" stroke="currentColor" stroke-width="1.5"
                         stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
-                      <path opacity="0.4" d="M2.91667 10H16.9417" stroke="#6BAFB8" stroke-width="1.5"
+                      <path opacity="0.4" d="M2.91667 10H16.9417" stroke="currentColor" stroke-width="1.5"
                         stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
-                    </svg> السابق</a>
-                  <a href="#tp-step-4" class="btn-main btn-primary h-44 fz-14">ابدأ التسعير الذكي <svg
+                    </svg> طريقة إدخال البنود</a>
+                  <a href="#tp-step-4" class="t-btn t-btn--strong t-btn--next" data-tp-start>بدء التسعير الذكي <svg
                       xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 21 21" fill="none"
                       aria-hidden="true">
-                      <path d="M8.47485 15.5583L3.41652 10.5L8.47485 5.44165" stroke="#fff" stroke-width="1.5"
+                      <path d="M8.47485 15.5583L3.41652 10.5L8.47485 5.44165" stroke="currentColor" stroke-width="1.5"
                         stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
-                      <path opacity="0.4" d="M17.583 10.5H3.55801" stroke="#fff" stroke-width="1.5"
+                      <path opacity="0.4" d="M17.583 10.5H3.55801" stroke="currentColor" stroke-width="1.5"
                         stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
                     </svg></a>
                 </div>
@@ -1308,9 +1020,6 @@
             </section>
             <section id="tp-step-4-shell" class="tp-flow-panel tp-step-4-shell">
               <div class="tender-card p-3 p-lg-4 d-flex flex-column min-h-spg-main">
-                <div class="mb-4">
-                  <a href="#tp-welcome" class="btn-main btn-primary-outline fz-12 h-36">العودة للبداية</a>
-                </div>
                 <div class="tender-card p-3 mb-4 bg-white">
                   <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
                     <span class="fz-12 text-gray">الخطوة 4 من 6</span>
@@ -1330,7 +1039,7 @@
                   </div>
                 </div>
                 <div class="tender-card p-3 p-lg-4 mb-4 bg-white text-center">
-                  <div class="tp-smart-pricing-hero mx-auto mb-3" role="status" aria-live="polite"
+                  <div class="tp-smart-pricing-hero mx-auto mb-3" id="tpJobHero" role="status" aria-live="polite"
                     aria-label="جاري التسعير الذكي، النظام يجمع الأسعار من مصادر متعددة">
                     <div class="tp-smart-pricing-scene">
                       <span class="tp-smart-pricing-ring" aria-hidden="true"></span>
@@ -1366,131 +1075,72 @@
                       مقارنة الأسعار من مصادر متعددة
                     </p>
                   </div>
-                  <h5 class="black-text fw-medium mb-2">جاري التسعير الذكي<span class="tp-smart-pricing-ellipsis"
-                      aria-hidden="true"><span>.</span><span>.</span><span>.</span></span></h5>
-                  <p class="fz-14 text-gray mb-4 mx-auto spg-intro-copy">النظام يبحث في قواعد البيانات ويقارن
-                    الأسعار من مصادر متعددة لتقدير أدق تكلفة.</p>
-                  <div class="tender-card p-3 p-lg-4 mb-4 text-start">
+                  <h5 class="black-text fw-medium mb-3"><span id="tpJobTitle">جاري التسعير الذكي</span><span class="tp-smart-pricing-ellipsis"
+                      id="tpJobEllipsis" aria-hidden="true"><span>.</span><span>.</span><span>.</span></span></h5>
+                  <p class="fz-14 text-gray mb-4 mx-auto spg-intro-copy" id="tpJobHint">يمكنك مغادرة الصفحة؛ ستظل المهمة محفوظة وتستمر معالجتها.</p>
+                  <div class="tender-card p-3 p-lg-4 mb-0 text-start">
                     <div class="d-flex justify-content-between flex-wrap gap-2 mb-2">
-                      <span class="fz-14 black-text fw-medium">خلصنا 17 من أصل 19 بند</span>
-                      <span class="fz-12 text-gray tp-smart-pricing-pct">≈ 89%</span>
+                      <span class="fz-14 black-text fw-medium" id="tpJobCount"></span>
+                      <span class="fz-12 text-gray tp-smart-pricing-pct" id="tpJobPct">0%</span>
                     </div>
-                    <div class="progress tp-smart-pricing-progress mb-4" style="height: 10px;">
-                      <div class="progress-bar bg-dark-base tp-smart-pricing-progress-bar" style="width: 89%"></div>
+                    <div class="progress tp-smart-pricing-progress mb-4" style="height: 10px;" role="progressbar" id="tpJobProgress"
+                      aria-label="تقدم التسعير الذكي" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                      <div class="progress-bar bg-dark-base tp-smart-pricing-progress-bar" id="tpJobBar" style="width: 0%"></div>
                     </div>
                     <div class="row g-3 mb-0">
                       <div class="col-4">
                         <div class="tender-card tp-pricing-stat tp-pricing-stat--complete p-3 text-center h-100">
-                          <p class="fz-12 mb-1 tp-pricing-stat-label">مكتمل</p>
-                          <span class="ff-onest fz-18 fw-medium tp-pricing-stat-value">17</span>
+                          <p class="fz-12 mb-1 tp-pricing-stat-label">تمت المعالجة</p>
+                          <span class="ff-onest fz-18 fw-medium tp-pricing-stat-value" id="tpJobDone">0</span>
                         </div>
                       </div>
                       <div class="col-4">
                         <div class="tender-card tp-pricing-stat tp-pricing-stat--processing p-3 text-center h-100">
-                          <p class="fz-12 mb-1 tp-pricing-stat-label">قيد المعالجة</p>
-                          <span class="ff-onest fz-18 fw-medium tp-pricing-stat-value">01</span>
+                          <p class="fz-12 mb-1 tp-pricing-stat-label">حالة المعالجة</p>
+                          <span class="fz-14 fw-medium tp-pricing-stat-value" id="tpJobStatus">في الانتظار</span>
                         </div>
                       </div>
                       <div class="col-4">
                         <div class="tender-card tp-pricing-stat tp-pricing-stat--remaining p-3 text-center h-100">
-                          <p class="fz-12 mb-1 tp-pricing-stat-label">متبقي</p>
-                          <span class="ff-onest fz-18 fw-medium tp-pricing-stat-value">01</span>
+                          <p class="fz-12 mb-1 tp-pricing-stat-label">المتبقي</p>
+                          <span class="ff-onest fz-18 fw-medium tp-pricing-stat-value" id="tpJobLeft">0</span>
                         </div>
                       </div>
                     </div>
                   </div>
-                  <h6 class="black-text text-start mb-3">نشاط النظام</h6>
-                  <div class="tp-system-activity mb-4" role="region" aria-label="نشاط النظام">
-                    <ol class="tp-system-activity-steps list-unstyled mb-0">
-                      <li class="tp-system-activity-step is-running">
-                        <div class="tp-system-activity-rail" aria-hidden="true">
-                          <span class="tp-system-activity-node">
-                            <span class="tp-system-activity-node-spinner"></span>
-                          </span>
-                          <span class="tp-system-activity-connector"></span>
-                        </div>
-                        <article class="tp-system-activity-card">
-                          <div class="d-flex align-items-start justify-content-between gap-2 mb-1">
-                            <h6 class="fz-14 fw-medium black-text mb-0">البحث في مصادر التوريد المعتمدة…</h6>
-                            <span class="tp-system-activity-tag tp-system-activity-tag--live">قيد التنفيذ</span>
-                          </div>
-                          <p class="fz-12 text-gray mb-2">جاري جمع أسعار مرجعية للبند الحالي.</p>
-                          <div class="tp-system-activity-track" role="progressbar" aria-valuenow="68" aria-valuemin="0"
-                            aria-valuemax="100" aria-label="تقدم المهمة الحالية">
-                            <span class="tp-system-activity-track-fill" style="width: 68%;"></span>
-                          </div>
-                        </article>
-                      </li>
-                      <li class="tp-system-activity-step is-queued">
-                        <div class="tp-system-activity-rail" aria-hidden="true">
-                          <span class="tp-system-activity-node">2</span>
-                          <span class="tp-system-activity-connector"></span>
-                        </div>
-                        <article class="tp-system-activity-card">
-                          <div class="d-flex align-items-start justify-content-between gap-2 mb-1">
-                            <h6 class="fz-14 fw-medium black-text mb-0">تحليل أسعار المناقصات السابقة المماثلة</h6>
-                            <span class="tp-system-activity-tag">بالانتظار</span>
-                          </div>
-                          <p class="fz-12 text-gray mb-0">في قائمة الانتظار.</p>
-                        </article>
-                      </li>
-                      <li class="tp-system-activity-step is-queued">
-                        <div class="tp-system-activity-rail" aria-hidden="true">
-                          <span class="tp-system-activity-node">3</span>
-                        </div>
-                        <article class="tp-system-activity-card">
-                          <div class="d-flex align-items-start justify-content-between gap-2 mb-1">
-                            <h6 class="fz-14 fw-medium black-text mb-0">حساب متوسط تكلفة الوحدة الإرشادية</h6>
-                            <span class="tp-system-activity-tag">بالانتظار</span>
-                          </div>
-                          <p class="fz-12 text-gray mb-0">في قائمة الانتظار.</p>
-                        </article>
-                      </li>
-                    </ol>
-                  </div>
-                  <div class="tender-card p-3 mb-0 prim-opacity-outlined text-start">
-                    <p class="fz-14 black-text mb-0">عند اكتمال التسعير نعرض النتائج ونفتح مرحلة المراجعة — لا
-                      حاجة لإجراء إضافي منك.</p>
-                  </div>
                 </div>
                 <div
-                  class="d-flex align-items-center justify-content-between gap-3 mt-auto pt-3 spg-wizard-actions">
+                  class="d-flex align-items-center justify-content-between gap-3 mt-auto pt-3 spg-wizard-actions spg-wizard-actions--stack">
                   <a href="#tp-step-3"
-                    class="btn-main outline-primary-gray fz-14 fw-medium tp-step4-prev tp-step4-prev--from-review"><svg
+                    class="t-btn t-btn--secondary t-btn--back tp-step4-prev tp-step4-prev--from-review"><svg
                       xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"
                       aria-hidden="true">
-                      <path d="M12.025 15.0586L17.0833 10.0002L12.025 4.94189" stroke="#6BAFB8" stroke-width="1.5"
+                      <path d="M12.025 15.0586L17.0833 10.0002L12.025 4.94189" stroke="currentColor" stroke-width="1.5"
                         stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
-                      <path opacity="0.4" d="M2.91667 10H16.9417" stroke="#6BAFB8" stroke-width="1.5"
+                      <path opacity="0.4" d="M2.91667 10H16.9417" stroke="currentColor" stroke-width="1.5"
                         stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
-                    </svg> السابق</a>
+                    </svg> مراجعة البنود</a>
                   <a href="#tp-step-manual"
-                    class="btn-main outline-primary-gray fz-14 fw-medium tp-step4-prev tp-step4-prev--from-manual"><svg
+                    class="t-btn t-btn--secondary t-btn--back tp-step4-prev tp-step4-prev--from-manual"><svg
                       xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"
                       aria-hidden="true">
-                      <path d="M12.025 15.0586L17.0833 10.0002L12.025 4.94189" stroke="#6BAFB8" stroke-width="1.5"
+                      <path d="M12.025 15.0586L17.0833 10.0002L12.025 4.94189" stroke="currentColor" stroke-width="1.5"
                         stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
-                      <path opacity="0.4" d="M2.91667 10H16.9417" stroke="#6BAFB8" stroke-width="1.5"
+                      <path opacity="0.4" d="M2.91667 10H16.9417" stroke="currentColor" stroke-width="1.5"
                         stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
-                    </svg> السابق</a>
-                  <a href="#tp-step-5"
-                    class="btn-main btn-primary h-44 fz-14 tp-path-next tp-step4-next--from-review">مراجعة النتائج <svg
+                    </svg> مراجعة البنود</a>
+                  <div class="d-flex flex-wrap justify-content-end gap-3 tp-wizard-group">
+                    <button type="button" class="t-btn t-btn--secondary" id="tpJobStop"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="flex-shrink-0"><path d="M12 22c5.5 0 10-4.5 10-10S17.5 2 12 2 2 6.5 2 12s4.5 10 10 10Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M9.5 9.5h5v5h-5v-5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg> إيقاف المهمة</button>
+                    <button type="button" class="t-btn t-btn--secondary d-none" id="tpJobRetry"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="flex-shrink-0"><path d="M20.5 12a8.5 8.5 0 1 1-2.5-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M18.5 2.5V6H15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg> إعادة المحاولة دون خصم جديد</button>
+                    <button type="button" class="t-btn t-btn--primary t-btn--next d-none" id="tpJobResults">عرض النتائج المتاحة <svg
                       xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 21 21" fill="none"
                       aria-hidden="true">
-                      <path d="M8.47485 15.5583L3.41652 10.5L8.47485 5.44165" stroke="#fff" stroke-width="1.5"
+                      <path d="M8.47485 15.5583L3.41652 10.5L8.47485 5.44165" stroke="currentColor" stroke-width="1.5"
                         stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
-                      <path opacity="0.4" d="M17.583 10.5H3.55801" stroke="#fff" stroke-width="1.5"
+                      <path opacity="0.4" d="M17.583 10.5H3.55801" stroke="currentColor" stroke-width="1.5"
                         stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
-                    </svg></a>
-                  <a href="#tp-step-5-manual"
-                    class="btn-main btn-primary h-44 fz-14 tp-path-next tp-step4-next--from-manual">مراجعة النتائج <svg
-                      xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 21 21" fill="none"
-                      aria-hidden="true">
-                      <path d="M8.47485 15.5583L3.41652 10.5L8.47485 5.44165" stroke="#fff" stroke-width="1.5"
-                        stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
-                      <path opacity="0.4" d="M17.583 10.5H3.55801" stroke="#fff" stroke-width="1.5"
-                        stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
-                    </svg></a>
+                    </svg></button>
+                  </div>
                 </div>
               </div>
             </section>
@@ -1502,9 +1152,6 @@
             </section>
             <section id="tp-step-5-shell" class="tp-flow-panel tp-step-5-shell">
               <div class="tender-card p-3 p-lg-4 d-flex flex-column min-h-spg-main">
-                <div class="mb-4">
-                  <a href="#tp-welcome" class="btn-main btn-primary-outline fz-12 h-36">العودة للبداية</a>
-                </div>
                 <div class="tender-card p-3 mb-4 bg-white">
                   <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
                     <span class="fz-12 text-gray">الخطوة 5 من 6</span>
@@ -1527,56 +1174,34 @@
                   <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4 tr-flow-head-row">
                     <div>
                       <h6 class="black-text fw-medium text-start mb-2">مراجعة نتائج التسعير</h6>
-                      <p class="fz-14 text-gray text-start mb-0">تم تسعير 17 من 19 بنداً بنجاح — راجع البنود
-                        التي تحتاج تدخلاً يدوياً.</p>
+                      <p class="fz-14 text-gray text-start mb-0" id="tpResultsLead"></p>
                     </div>
-                    <button type="button"
-                      class="btn-main btn-primary-outline h-41 fz-14 d-inline-flex align-items-center gap-2">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 16 16" fill="none"
-                        aria-hidden="true" class="flex-shrink-0">
-                        <path d="M5.15 8.35H10.35" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"
-                          opacity="0.55" />
-                        <path d="M5.15 10.35H9.25" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"
-                          opacity="0.55" />
-                        <path d="M5.15 12.35H10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"
-                          opacity="0.55" />
-                        <g opacity="0.4">
-                          <path d="M10 9.33301V5.33301L11.3333 6.66634" stroke="currentColor" stroke-width="1.5"
-                            stroke-linecap="round" stroke-linejoin="round" />
-                          <path d="M9.9987 5.33301L8.66536 6.66634" stroke="currentColor" stroke-width="1.5"
-                            stroke-linecap="round" stroke-linejoin="round" />
-                        </g>
-                        <path
-                          d="M14.6654 6.66634V9.99967C14.6654 13.333 13.332 14.6663 9.9987 14.6663H5.9987C2.66536 14.6663 1.33203 13.333 1.33203 9.99967V5.99967C1.33203 2.66634 2.66536 1.33301 5.9987 1.33301H9.33203"
-                          stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                        <path
-                          d="M14.6654 6.66634H11.9987C9.9987 6.66634 9.33203 5.99967 9.33203 3.99967V1.33301L14.6654 6.66634Z"
-                          stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                      </svg>
-                      تصدير تقرير النتائج
-                    </button>
+                    <div class="d-flex flex-wrap gap-2">
+                      <a href="#" class="t-btn t-btn--secondary" data-tp-download><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="flex-shrink-0"><path d="M14 2.5H8c-3 0-4.5 1.5-4.5 4.5v10c0 3 1.5 4.5 4.5 4.5h8c3 0 4.5-1.5 4.5-4.5V9L14 2.5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M14 2.5V6c0 2 1 3 3 3h3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M12 11.5v6M9.3 15l2.7 2.7 2.7-2.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg> تصدير تقرير النتائج</a>
+                      <a href="#" class="t-btn t-btn--secondary" data-tp-download><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="flex-shrink-0"><path d="M14 2.5H8c-3 0-4.5 1.5-4.5 4.5v10c0 3 1.5 4.5 4.5 4.5h8c3 0 4.5-1.5 4.5-4.5V9L14 2.5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M14 2.5V6c0 2 1 3 3 3h3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M7.5 12.5h9v5.5h-9v-5.5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M7.5 15.25h9M11 12.5V18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg> Excel</a>
+                    </div>
                   </div>
                   <div class="row g-3 mb-4">
                     <div class="col-12 col-md-4">
                       <div class="summary-card tp-summary-card--low p-3 p-lg-4 h-100">
                         <p class="summary-title">أقل سعر تقديري</p>
-                        <span class="ff-inter fz-18 fw-medium tp-summary-value">42,500 ر.س</span>
+                        <span class="ff-inter fz-18 fw-medium tp-summary-value" id="tpLow"></span>
                       </div>
                     </div>
                     <div class="col-12 col-md-4">
                       <div class="summary-card tp-summary-card--mid p-3 p-lg-4 h-100">
                         <p class="summary-title">متوسط السعر المرجعي</p>
-                        <span class="ff-inter fz-18 fw-medium colored">48,920 ر.س</span>
-                        <span class="sm-ele fz-10 bordered-8 badge-success mt-2 d-inline-block">موثوقية عالية</span>
+                        <span class="ff-inter fz-18 fw-medium colored" id="tpMid"></span>
                       </div>
                     </div>
                     <div class="col-12 col-md-4">
                       <div class="summary-card tp-summary-card--high p-3 p-lg-4 h-100">
                         <p class="summary-title">أعلى سعر تقديري</p>
-                        <span class="ff-inter fz-18 fw-medium tp-summary-value">55,800 ر.س</span>
+                        <span class="ff-inter fz-18 fw-medium tp-summary-value" id="tpHigh"></span>
                       </div>
                     </div>
                   </div>
+                  <div class="fz-12 text-gray mb-4 tp-report-notes" data-tp-notes></div>
                   <h6 class="black-text mb-3">تفاصيل تسعير البنود</h6>
                   <div class="table-container mb-4">
                     <div class="table-responsive">
@@ -1593,101 +1218,51 @@
                             <th class="text-center">إجراءات</th>
                           </tr>
                         </thead>
-                        <tbody>
-                          <tr>
-                            <td data-label="البند"><span class="black-text fw-medium d-block">توريد وتركيب مكيفات سبليت 18 وحدة</span></td>
-                            <td data-label="الكمية"><span class="ff-onest">12 حبة</span></td>
-                            <td class="ff-onest fz-12" data-label="أقل سعر">2,850</td>
-                            <td class="ff-onest fz-12" data-label="متوسط السعر">3,150</td>
-                            <td class="ff-onest fz-12" data-label="أعلى سعر">3,420</td>
-                            <td data-label="المصادر"><button type="button"
-                                class="btn-main btn-primary-outline fz-12 h-36 d-inline-flex align-items-center gap-1"
-                                data-bs-toggle="modal" data-bs-target="#tpSourcesModal">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 16 16"
-                                  fill="none" aria-hidden="true" class="flex-shrink-0">
-                                  <path
-                                    d="M9.33398 2.66699H12.6673C13.4037 2.66699 14.0007 3.26399 14.0007 4.00033V11.3337C14.0007 12.07 13.4037 12.667 12.6673 12.667H7.33398"
-                                    stroke="currentColor" stroke-width="1.35" stroke-linecap="round"
-                                    stroke-linejoin="round" opacity="0.45" />
-                                  <path
-                                    d="M6.66732 4.00065H9.33398C10.6673 4.00065 10.6673 3.33398 10.6673 2.66732C10.6673 1.33398 10.0007 1.33398 9.33398 1.33398H6.66732C6.00065 1.33398 5.33398 1.33398 5.33398 2.66732C5.33398 4.00065 6.00065 4.00065 6.66732 4.00065Z"
-                                    stroke="currentColor" stroke-width="1.35" stroke-linecap="round"
-                                    stroke-linejoin="round" />
-                                  <path opacity="0.4"
-                                    d="M10.6667 2.67969C12.8867 2.79969 14 3.61969 14 6.66635V10.6664C14 13.333 13.3333 14.6664 10 14.6664H6C2.66667 14.6664 2 13.333 2 10.6664V6.66635C2 3.62635 3.11333 2.79969 5.33333 2.67969"
-                                    stroke="currentColor" stroke-width="1.35" stroke-linecap="round"
-                                    stroke-linejoin="round" />
-                                </svg>
-                                4 مصادر
-                              </button></td>
-                            <td data-label="الحالة"><span class="sm-ele fz-10 bordered-8 text-nowrap badge-success">مكتمل</span></td>
-                            <td class="text-center" data-label="إجراءات">
-                              <div class="d-flex justify-content-center gap-2 flex-wrap"><button type="button"
-                                  class="icon-container gray-outline-btn" aria-label="عرض"><img src="images/eye.svg"
-                                    alt=""></button></div>
-                            </td>
-                          </tr>
-                          <tr>
-                            <td data-label="البند"><span class="black-text fw-medium d-block">توريد أثاث مكتبي — كراسي هيدروليك</span>
-                              <p class="fz-11 red-colored mb-0 mt-1">مصادر غير كافية لتقدير دقيق</p>
-                            </td>
-                            <td data-label="الكمية"><span class="ff-onest">25 حبة</span></td>
-                            <td class="ff-onest fz-12" data-label="أقل سعر">—</td>
-                            <td class="ff-onest fz-12" data-label="متوسط السعر">—</td>
-                            <td class="ff-onest fz-12" data-label="أعلى سعر">—</td>
-                            <td data-label="المصادر"><span class="fz-12 text-gray">—</span></td>
-                            <td data-label="الحالة"><span class="sm-ele fz-10 bordered-8 text-nowrap prim-opacity-outlined">يحتاج
-                                مراجعة</span></td>
-                            <td class="text-center" data-label="إجراءات">
-                              <div class="d-flex justify-content-center gap-2 flex-wrap"><button type="button"
-                                  class="btn-main btn-primary-outline fz-12 h-36">سعر يدوياً</button></div>
-                            </td>
-                          </tr>
-                        </tbody>
+                        <tbody id="tpResultsBody"></tbody>
                       </table>
                     </div>
                   </div>
                   <div class="tender-card p-3 mb-0 prim-opacity-outlined">
-                    <p class="fz-14 black-text mb-0">استخدمنا الذكاء الاصطناعي لمقارنة الأسعار من قواعد بيانات متعددة.
-                      راجع البنود التي لا تملك مصادر كافية.</p>
+                    <p class="fz-14 black-text mb-0">الأسعار تقديرية للوحدة قبل الضريبة. البنود غير المسعرة لا تدخل في الإجمالي؛ التسعير اليدوي اختياري ويمكن تنزيل التقرير الجزئي.</p>
                   </div>
                 </div>
                 <div
-                  class="d-flex align-items-center justify-content-between gap-3 mt-auto pt-3 spg-wizard-actions">
-                  <a href="#tp-step-4"
-                    class="btn-main outline-primary-gray fz-14 fw-medium tp-path-prev tp-step5-prev--from-review"><svg
+                  class="d-flex align-items-center justify-content-between gap-3 mt-auto pt-3 spg-wizard-actions spg-wizard-actions--stack spg-wizard-actions--end">
+                  <a href="#tp-step-3"
+                    class="t-btn t-btn--secondary t-btn--back tp-path-prev tp-step5-prev--from-review"><svg
                       xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"
                       aria-hidden="true">
-                      <path d="M12.025 15.0586L17.0833 10.0002L12.025 4.94189" stroke="#6BAFB8" stroke-width="1.5"
+                      <path d="M12.025 15.0586L17.0833 10.0002L12.025 4.94189" stroke="currentColor" stroke-width="1.5"
                         stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
-                      <path opacity="0.4" d="M2.91667 10H16.9417" stroke="#6BAFB8" stroke-width="1.5"
+                      <path opacity="0.4" d="M2.91667 10H16.9417" stroke="currentColor" stroke-width="1.5"
                         stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
-                    </svg> السابق</a>
-                  <a href="#tp-step-4-manual"
-                    class="btn-main outline-primary-gray fz-14 fw-medium tp-path-prev tp-step5-prev--from-manual"><svg
+                    </svg> مراجعة البنود</a>
+                  <a href="#tp-step-manual"
+                    class="t-btn t-btn--secondary t-btn--back tp-path-prev tp-step5-prev--from-manual"><svg
                       xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"
                       aria-hidden="true">
-                      <path d="M12.025 15.0586L17.0833 10.0002L12.025 4.94189" stroke="#6BAFB8" stroke-width="1.5"
+                      <path d="M12.025 15.0586L17.0833 10.0002L12.025 4.94189" stroke="currentColor" stroke-width="1.5"
                         stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
-                      <path opacity="0.4" d="M2.91667 10H16.9417" stroke="#6BAFB8" stroke-width="1.5"
+                      <path opacity="0.4" d="M2.91667 10H16.9417" stroke="currentColor" stroke-width="1.5"
                         stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
-                    </svg> السابق</a>
+                    </svg> مراجعة البنود</a>
+                  <button type="button" class="t-btn t-btn--secondary" id="tpReprice"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="flex-shrink-0"><path d="M20.5 12a8.5 8.5 0 1 1-2.5-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.4" d="M18.5 2.5V6H15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg> إعادة التسعير — عملية جديدة</button>
                   <a href="#tp-step-6"
-                    class="btn-main btn-primary h-44 fz-14 tp-path-next tp-step5-next--from-review">متابعة إلى ملخص
+                    class="t-btn t-btn--primary t-btn--next tp-path-next tp-step5-next--from-review">متابعة إلى ملخص
                     التكلفة <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 21 21"
                       fill="none" aria-hidden="true">
-                      <path d="M8.47485 15.5583L3.41652 10.5L8.47485 5.44165" stroke="#fff" stroke-width="1.5"
+                      <path d="M8.47485 15.5583L3.41652 10.5L8.47485 5.44165" stroke="currentColor" stroke-width="1.5"
                         stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
-                      <path opacity="0.4" d="M17.583 10.5H3.55801" stroke="#fff" stroke-width="1.5"
+                      <path opacity="0.4" d="M17.583 10.5H3.55801" stroke="currentColor" stroke-width="1.5"
                         stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
                     </svg></a>
                   <a href="#tp-step-6-manual"
-                    class="btn-main btn-primary h-44 fz-14 tp-path-next tp-step5-next--from-manual">متابعة إلى ملخص
+                    class="t-btn t-btn--primary t-btn--next tp-path-next tp-step5-next--from-manual">متابعة إلى ملخص
                     التكلفة <svg xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 21 21"
                       fill="none" aria-hidden="true">
-                      <path d="M8.47485 15.5583L3.41652 10.5L8.47485 5.44165" stroke="#fff" stroke-width="1.5"
+                      <path d="M8.47485 15.5583L3.41652 10.5L8.47485 5.44165" stroke="currentColor" stroke-width="1.5"
                         stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
-                      <path opacity="0.4" d="M17.583 10.5H3.55801" stroke="#fff" stroke-width="1.5"
+                      <path opacity="0.4" d="M17.583 10.5H3.55801" stroke="currentColor" stroke-width="1.5"
                         stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
                     </svg></a>
                 </div>
@@ -1701,9 +1276,6 @@
             </section>
             <section id="tp-step-6-shell" class="tp-flow-panel tp-step-6-shell">
               <div class="tender-card p-3 p-lg-4 d-flex flex-column min-h-spg-main">
-                <div class="mb-4">
-                  <a href="#tp-welcome" class="btn-main btn-primary-outline fz-12 h-36">العودة للبداية</a>
-                </div>
                 <div class="tender-card p-3 mb-4 bg-white">
                   <div class="d-flex justify-content-between align-items-center mb-2 flex-wrap gap-2">
                     <span class="fz-12 text-gray">الخطوة 6 من 6</span>
@@ -1724,166 +1296,77 @@
                 </div>
                 <div class="tender-card p-3 p-lg-4 mb-4 bg-white">
                   <div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4 tr-flow-head-row">
-                    <div>
-                      <h6 class="black-text fw-medium text-start mb-2">ملخص التكلفة النهائي</h6>
-                      <p class="fz-14 text-gray text-start mb-0">الخطوة الأخيرة — نظرة شاملة على تقديرات
-                        التكلفة قبل إنهاء الطلب.</p>
+                    <h6 class="black-text fw-medium text-start mb-0">ملخص التكلفة النهائي</h6>
+                    <div class="d-flex flex-wrap gap-2">
+                      <a href="#" class="t-btn t-btn--primary" data-tp-download><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="flex-shrink-0"><path d="M14 2.5H8c-3 0-4.5 1.5-4.5 4.5v10c0 3 1.5 4.5 4.5 4.5h8c3 0 4.5-1.5 4.5-4.5V9L14 2.5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M14 2.5V6c0 2 1 3 3 3h3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M12 11.5v6M9.3 15l2.7 2.7 2.7-2.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg> تنزيل التقرير</a>
+                      <a href="#" class="t-btn t-btn--secondary" data-tp-download><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="flex-shrink-0"><path d="M14 2.5H8c-3 0-4.5 1.5-4.5 4.5v10c0 3 1.5 4.5 4.5 4.5h8c3 0 4.5-1.5 4.5-4.5V9L14 2.5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M14 2.5V6c0 2 1 3 3 3h3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M7.5 12.5h9v5.5h-9v-5.5Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M7.5 15.25h9M11 12.5V18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg> Excel</a>
                     </div>
-                    <button type="button"
-                      class="btn-main btn-primary-outline h-41 fz-14 d-inline-flex align-items-center gap-2">
-                      <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 16 16" fill="none"
-                        aria-hidden="true" class="flex-shrink-0">
-                        <g opacity="0.4">
-                          <path d="M6 7.33301V11.333L7.33333 9.99967" stroke="currentColor" stroke-width="1.5"
-                            stroke-linecap="round" stroke-linejoin="round" />
-                          <path d="M6.0013 11.3333L4.66797 10" stroke="currentColor" stroke-width="1.5"
-                            stroke-linecap="round" stroke-linejoin="round" />
-                        </g>
-                        <path
-                          d="M14.6654 6.66634V9.99967C14.6654 13.333 13.332 14.6663 9.9987 14.6663H5.9987C2.66536 14.6663 1.33203 13.333 1.33203 9.99967V5.99967C1.33203 2.66634 2.66536 1.33301 5.9987 1.33301H9.33203"
-                          stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                        <path
-                          d="M14.6654 6.66634H11.9987C9.9987 6.66634 9.33203 5.99967 9.33203 3.99967V1.33301L14.6654 6.66634Z"
-                          stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
-                      </svg>
-                      تحميل ملخص التكلفة
-                    </button>
                   </div>
-                  <div class="row g-4 mb-4">
-                    <div class="col-12 col-lg-8">
-                      <div class="row g-3 mb-4">
-                        <div class="col-12 col-md-4">
-                          <div class="summary-card tp-summary-card--low p-3 p-lg-4 h-100">
-                            <p class="summary-title">أقل تكلفة</p>
-                            <span class="ff-inter fz-18 fw-medium tp-summary-value">42,500 ر.س</span>
-                          </div>
-                        </div>
-                        <div class="col-12 col-md-4">
-                          <div class="summary-card tp-summary-card--mid p-3 p-lg-4 h-100">
-                            <p class="summary-title">التكلفة المتوسطة — المقترحة</p>
-                            <span class="ff-inter fz-18 fw-medium colored">48,920 ر.س</span>
-                            <span class="sm-ele fz-10 bordered-8 badge-success mt-2 d-inline-block">دقة عالية</span>
-                          </div>
-                        </div>
-                        <div class="col-12 col-md-4">
-                          <div class="summary-card tp-summary-card--high p-3 p-lg-4 h-100">
-                            <p class="summary-title">أعلى تكلفة</p>
-                            <span class="ff-inter fz-18 fw-medium tp-summary-value">55,800 ر.س</span>
-                          </div>
-                        </div>
+                  <div class="row g-3 mb-4">
+                    <div class="col-12 col-md-4">
+                      <div class="summary-card p-3 p-lg-4 h-100">
+                        <p class="summary-title">الإجمالي قبل الضريبة</p>
+                        <span class="ff-inter fz-18 fw-medium black-text" id="tpNet"></span>
                       </div>
-                      <h6 class="black-text mb-3">تفاصيل تسعير البنود</h6>
-                      <div class="table-container mb-3">
-                        <div class="table-responsive">
-                          <table class="table table-bordered align-middle competition-table">
-                            <thead>
-                              <tr>
-                                <th>#</th>
-                                <th>البند</th>
-                                <th>الكمية</th>
-                                <th>السعر التقديري</th>
-                                <th>الحالة</th>
-                                <th>المصادر</th>
-                              </tr>
-                            </thead>
-                            <tbody>
-                              <tr>
-                                <td data-label="#"><span class="ff-onest">1</span></td>
-                                <td data-label="البند">توريد وتركيب مكيفات سبليت 18 وحدة</td>
-                                <td data-label="الكمية">12 وحدة</td>
-                                <td class="ff-onest" data-label="السعر التقديري">3,150 ر.س</td>
-                                <td data-label="الحالة"><span class="sm-ele fz-10 bordered-8 badge-success">مكتمل</span></td>
-                                <td data-label="المصادر"><button type="button"
-                                    class="btn-main btn-primary-outline fz-12 h-36 d-inline-flex align-items-center gap-1"
-                                    data-bs-toggle="modal" data-bs-target="#tpSourcesModal">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 16 16"
-                                      fill="none" aria-hidden="true" class="flex-shrink-0">
-                                      <path
-                                        d="M9.33398 2.66699H12.6673C13.4037 2.66699 14.0007 3.26399 14.0007 4.00033V11.3337C14.0007 12.07 13.4037 12.667 12.6673 12.667H7.33398"
-                                        stroke="currentColor" stroke-width="1.35" stroke-linecap="round"
-                                        stroke-linejoin="round" opacity="0.45" />
-                                      <path
-                                        d="M6.66732 4.00065H9.33398C10.6673 4.00065 10.6673 3.33398 10.6673 2.66732C10.6673 1.33398 10.0007 1.33398 9.33398 1.33398H6.66732C6.00065 1.33398 5.33398 1.33398 5.33398 2.66732C5.33398 4.00065 6.00065 4.00065 6.66732 4.00065Z"
-                                        stroke="currentColor" stroke-width="1.35" stroke-linecap="round"
-                                        stroke-linejoin="round" />
-                                      <path opacity="0.4"
-                                        d="M10.6667 2.67969C12.8867 2.79969 14 3.61969 14 6.66635V10.6664C14 13.333 13.3333 14.6664 10 14.6664H6C2.66667 14.6664 2 13.333 2 10.6664V6.66635C2 3.62635 3.11333 2.79969 5.33333 2.67969"
-                                        stroke="currentColor" stroke-width="1.35" stroke-linecap="round"
-                                        stroke-linejoin="round" />
-                                    </svg>
-                                    4 مصادر
-                                  </button></td>
-                              </tr>
-                              <tr>
-                                <td data-label="#"><span class="ff-onest">2</span></td>
-                                <td data-label="البند">توريد كراسي هيدروليك</td>
-                                <td data-label="الكمية">25 وحدة</td>
-                                <td class="ff-onest" data-label="السعر التقديري">—</td>
-                                <td data-label="الحالة"><span class="sm-ele fz-10 bordered-8 prim-opacity-outlined">غير مكتمل</span></td>
-                                <td class="fz-12 text-gray" data-label="المصادر">مصدر واحد</td>
-                              </tr>
-                            </tbody>
-                          </table>
-                        </div>
-                      </div>
-                      <a href="#" class="fz-14 colored text-decoration-underline">عرض جميع البنود (19 بند)</a>
-                      <p class="fz-12 text-gray mt-3 mb-0">التقديرات مبنية على مصادر متاحة وليست أسعاراً نهائية ملزمة.
-                      </p>
                     </div>
-                    <div class="col-12 col-lg-4 d-flex flex-column gap-3">
-                      <div class="tender-card p-3">
-                        <h6 class="black-text mb-3">حساب التكلفة</h6>
-                        <div class="d-flex justify-content-between fz-14 mb-2"><span class="text-gray">إجمالي تكلفة
-                            البنود</span><span class="ff-onest black-text">41,457.00 ر.س</span></div>
-                        <div class="d-flex justify-content-between fz-14 mb-2"><span class="text-gray">ضريبة
-                            (15%)</span><span class="ff-onest black-text">6,218.55 ر.س</span></div>
-                        <div class="d-flex justify-content-between fz-16 fw-medium mt-3 pt-3 brd-top"><span
-                            class="black-text">الإجمالي</span><span class="ff-onest colored">47,675.55 ر.س</span></div>
+                    <div class="col-12 col-md-4">
+                      <div class="summary-card p-3 p-lg-4 h-100">
+                        <p class="summary-title">الضريبة 15٪</p>
+                        <span class="ff-inter fz-18 fw-medium black-text" id="tpVat"></span>
                       </div>
-                      <div class="tender-card p-3">
-                        <h6 class="black-text mb-3">حالة التسعير</h6>
-                        <div class="d-flex justify-content-between fz-14 mb-2"><span class="text-gray">جميع
-                            البنود</span><span class="ff-onest">19</span></div>
-                        <div class="d-flex justify-content-between fz-14 mb-2"><span class="text-gray">مسعّر
-                            تلقائياً</span><span class="ff-onest success-text">17</span></div>
-                        <div class="d-flex justify-content-between fz-14"><span class="text-gray">يحتاج
-                            مراجعة</span><span class="ff-onest colored">02</span></div>
+                    </div>
+                    <div class="col-12 col-md-4">
+                      <div class="summary-card tp-summary-card--mid p-3 p-lg-4 h-100">
+                        <p class="summary-title">الإجمالي شامل الضريبة</p>
+                        <span class="ff-inter fz-18 fw-medium colored" id="tpGross"></span>
                       </div>
                     </div>
                   </div>
-                  <div class="tender-card p-3 mb-0 prim-opacity-outlined text-start">
-                    <p class="fz-14 black-text mb-0">الأرقام المعروضة تقديرات إحصائية من البيانات المتاحة — تأكد من
-                      التكاليف الفعلية مع الموردين قبل تقديم العطاء.</p>
+                  <div class="info-note warning mb-4" id="tpPartialNote"></div>
+                  <div class="fz-12 text-gray mb-4 tp-report-notes" data-tp-notes></div>
+                  <div class="table-container mb-4">
+                    <div class="table-responsive">
+                      <table class="table table-bordered align-middle competition-table">
+                        <thead>
+                          <tr>
+                            <th>البند</th>
+                            <th>الكمية</th>
+                            <th>سعر الوحدة</th>
+                            <th>الإجمالي قبل الضريبة</th>
+                            <th>الحالة</th>
+                          </tr>
+                        </thead>
+                        <tbody id="tpSummaryBody"></tbody>
+                      </table>
+                    </div>
                   </div>
+                  <div class="mb-4" id="tpExcluded">
+                    <h6 class="black-text mb-3">البنود غير الداخلة في الإجمالي</h6>
+                    <ul class="fz-14 text-gray mb-0 ps-3" id="tpExcludedList"></ul>
+                  </div>
+                  <p class="fz-12 text-gray mb-0" id="tpReportVersion"></p>
                 </div>
                 <div
                   class="d-flex align-items-center justify-content-between gap-3 mt-auto pt-3 spg-wizard-actions">
                   <a href="#tp-step-5"
-                    class="btn-main outline-primary-gray fz-14 fw-medium tp-path-prev tp-step6-prev--from-review"><svg
+                    class="t-btn t-btn--secondary t-btn--back tp-path-prev tp-step6-prev--from-review"><svg
                       xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"
                       aria-hidden="true">
-                      <path d="M12.025 15.0586L17.0833 10.0002L12.025 4.94189" stroke="#6BAFB8" stroke-width="1.5"
+                      <path d="M12.025 15.0586L17.0833 10.0002L12.025 4.94189" stroke="currentColor" stroke-width="1.5"
                         stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
-                      <path opacity="0.4" d="M2.91667 10H16.9417" stroke="#6BAFB8" stroke-width="1.5"
+                      <path opacity="0.4" d="M2.91667 10H16.9417" stroke="currentColor" stroke-width="1.5"
                         stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
                     </svg> السابق</a>
                   <a href="#tp-step-5-manual"
-                    class="btn-main outline-primary-gray fz-14 fw-medium tp-path-prev tp-step6-prev--from-manual"><svg
+                    class="t-btn t-btn--secondary t-btn--back tp-path-prev tp-step6-prev--from-manual"><svg
                       xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none"
                       aria-hidden="true">
-                      <path d="M12.025 15.0586L17.0833 10.0002L12.025 4.94189" stroke="#6BAFB8" stroke-width="1.5"
+                      <path d="M12.025 15.0586L17.0833 10.0002L12.025 4.94189" stroke="currentColor" stroke-width="1.5"
                         stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
-                      <path opacity="0.4" d="M2.91667 10H16.9417" stroke="#6BAFB8" stroke-width="1.5"
+                      <path opacity="0.4" d="M2.91667 10H16.9417" stroke="currentColor" stroke-width="1.5"
                         stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
                     </svg> السابق</a>
-                  <button type="button" class="btn-main btn-primary h-44 fz-14" disabled>إنهاء الطلب <svg
-                      xmlns="http://www.w3.org/2000/svg" width="21" height="21" viewBox="0 0 21 21" fill="none"
-                      aria-hidden="true">
-                      <path d="M8.47485 15.5583L3.41652 10.5L8.47485 5.44165" stroke="#fff" stroke-width="1.5"
-                        stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
-                      <path opacity="0.4" d="M17.583 10.5H3.55801" stroke="#fff" stroke-width="1.5"
-                        stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"></path>
-                    </svg></button>
+                  <button type="button" class="t-btn t-btn--strong" id="tpFinish"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="flex-shrink-0"><path opacity="0.4" d="M12 22c5.5 0 10-4.5 10-10S17.5 2 12 2 2 6.5 2 12s4.5 10 10 10Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path d="M7.8 12l2.8 2.8 5.7-5.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg> إنهاء طلب التسعير</button>
                 </div>
               </div>
             </section>
@@ -1891,16 +1374,16 @@
         </div>
       </div>
     </div>
-    <details class="tender-card cd-chart-data p-3 mt-3 mb-4" id="tpJobHistoryPanel">
+    <details class="tender-card cd-chart-data p-3 mt-3 mb-4 d-none" id="tpJobHistoryPanel">
       <summary class="fz-12">سجل المعالجة</summary>
-      <div class="mt-3" id="tpJobHistory"></div>
+      <ul class="list-unstyled mt-3 mb-0" id="tpJobHistory"></ul>
     </details>
   </div>
 
   <div class="modal fade" id="tpQuoteRequestModal" tabindex="-1" aria-labelledby="tpQuoteRequestModalLabel"
-    aria-describedby="tpQuoteRequestModalDesc" aria-hidden="true">
+    aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content w-620">
+      <form class="modal-content w-620" id="tpQuoteForm" novalidate>
         <div class="modal-header brd-btm">
           <h6 class="modal-title" id="tpQuoteRequestModalLabel">طلب تسعيرة جديدة</h6>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="إغلاق"></button>
@@ -1909,76 +1392,18 @@
           <div class="tender-card p-12">
             <label class="form-label" for="tpQuoteModalTenderName">اسم المناقصة</label>
             <input type="text" class="form-control" id="tpQuoteModalTenderName" name="tp_quote_tender_name"
-              placeholder="مثال: توريد وتجهيز البنية التقنية لمقر الوزارة" autocomplete="off" />
+              placeholder="مثال: توريد وتجهيز البنية التقنية لمقر الوزارة" autocomplete="off" aria-describedby="tpQuoteNameError" />
+            <div class="invalid-feedback" id="tpQuoteNameError">اكتب اسم المناقصة أولاً.</div>
           </div>
         </div>
         <div class="modal-footer pt-0 gap-3 flex-nowrap">
-          <a href="#tp-welcome" class="btn-main btn-primary w-100 text-center text-decoration-none"
-            data-bs-dismiss="modal">متابعة</a>
-          <button type="button" class="btn-main btn-primary-outline w-100" data-bs-dismiss="modal">إلغاء</button>
+          <button type="submit" class="t-btn t-btn--primary t-btn--block">متابعة</button>
+          <button type="button" class="t-btn t-btn--secondary t-btn--block" data-bs-dismiss="modal">إلغاء</button>
         </div>
-      </div>
+      </form>
     </div>
   </div>
 
-  <div class="modal fade" id="tpAddItemModal" tabindex="-1" aria-labelledby="tpAddItemModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content w-620">
-        <div class="modal-header brd-btm">
-          <h6 class="modal-title" id="tpAddItemModalLabel">إضافة بند</h6><button type="button" class="btn-close"
-            data-bs-dismiss="modal" aria-label="إغلاق"></button>
-        </div>
-        <div class="modal-body">
-          <div class="tender-card p-12">
-            <div class="row g-3">
-              <div class="col-6 col-md-4"><label class="form-label" for="tpAddNum">رقم البند</label><input
-                  class="form-control" id="tpAddNum" name="item_number" /></div>
-              <div class="col-6 col-md-8"><label class="form-label" for="tpAddName">اسم البند</label><input
-                  class="form-control" id="tpAddName" name="item_name" required /></div>
-              <div class="col-12"><label class="form-label" for="tpAddDesc">المواصفات</label><textarea
-                  class="form-control" id="tpAddDesc" name="item_description" rows="3"></textarea></div>
-              <div class="col-6 col-md-6"><label class="form-label" for="tpAddUnit">الوحدة</label><input
-                  class="form-control" id="tpAddUnit" name="unit" /></div>
-              <div class="col-6 col-md-6"><label class="form-label" for="tpAddQty">الكمية</label><input type="number"
-                  class="form-control" id="tpAddQty" name="quantity" min="0" step="any" /></div>
-            </div>
-          </div>
-        </div>
-        <div class="modal-footer pt-0 gap-3 flex-nowrap"><button type="button" class="btn-main btn-primary w-100">حفظ
-            البند</button><button type="button" class="btn-main btn-primary-outline w-100"
-            data-bs-dismiss="modal">إلغاء</button></div>
-      </div>
-    </div>
-  </div>
-  <div class="modal fade" id="tpEditItemModal" tabindex="-1" aria-labelledby="tpEditItemModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content w-620">
-        <div class="modal-header brd-btm">
-          <h6 class="modal-title" id="tpEditItemModalLabel">تعديل بند</h6><button type="button" class="btn-close"
-            data-bs-dismiss="modal" aria-label="إغلاق"></button>
-        </div>
-        <div class="modal-body">
-          <div class="tender-card p-12">
-            <div class="row g-3">
-              <div class="col-12 col-md-4"><label class="form-label" for="tpEditNum">رقم البند</label><input
-                  class="form-control" id="tpEditNum" name="item_number" /></div>
-              <div class="col-12 col-md-8"><label class="form-label" for="tpEditName">اسم البند</label><input
-                  class="form-control" id="tpEditName" name="item_name" required /></div>
-              <div class="col-12"><label class="form-label" for="tpEditDesc">المواصفات</label><textarea
-                  class="form-control" id="tpEditDesc" name="item_description" rows="3"></textarea></div>
-              <div class="col-12 col-md-6"><label class="form-label" for="tpEditUnit">الوحدة</label><input
-                  class="form-control" id="tpEditUnit" name="unit" /></div>
-              <div class="col-12 col-md-6"><label class="form-label" for="tpEditQty">الكمية</label><input type="number"
-                  class="form-control" id="tpEditQty" name="quantity" min="0" step="any" /></div>
-            </div>
-          </div>
-        </div>
-        <div class="modal-footer pt-0 gap-3 flex-nowrap"><button type="button" class="btn-main btn-primary w-100">حفظ
-            التعديلات</button><button type="button" class="btn-main btn-primary-outline w-100"
-            data-bs-dismiss="modal">إلغاء</button></div>
-      </div>
-    </div>
-  </div>
   <div class="modal fade" id="tpSourcesModal" tabindex="-1" aria-labelledby="tpSourcesModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content w-620">
@@ -1987,21 +1412,103 @@
             data-bs-dismiss="modal" aria-label="إغلاق"></button>
         </div>
         <div class="modal-body">
-          <ul class="fz-14 black-text mb-3 ps-3">
-            <li class="mb-2">مصدر أسعار السوق</li>
-            <li class="mb-2">تقرير أسعار محلي</li>
-            <li class="mb-2">منصة بيانات الأسعار</li>
-            <li class="mb-2">قاعدة بيانات الموردين</li>
-          </ul>
-          <p class="fz-12 text-gray mb-0">تم استخدام 4 مصادر مرجعية لهذا التقدير.</p>
+          <p class="black-text fz-14 fw-medium mb-3" id="tpSourcesItem"></p>
+          <ul class="list-unstyled mb-3" id="tpSourcesList"></ul>
+          <p class="fz-12 text-gray mb-0" id="tpSourcesCount"></p>
         </div>
       </div>
     </div>
   </div>
-  <script src="assets/js/bootstrap.bundle.min.js"></script>
+  <div class="modal fade" id="tpDeleteFileModal" tabindex="-1" aria-labelledby="tpDeleteFileModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content w-620">
+        <div class="modal-header brd-btm">
+          <h6 class="modal-title" id="tpDeleteFileModalLabel">حذف الملف</h6><button type="button" class="btn-close"
+            data-bs-dismiss="modal" aria-label="إغلاق"></button>
+        </div>
+        <div class="modal-body">
+          <p class="fz-14 black-text mb-2" dir="auto" id="tpDeleteFileName"></p>
+          <p class="fz-14 text-gray mb-0">حذف الملف وبنوده المستخرجة التي لا تنتمي لملف آخر؟</p>
+        </div>
+        <div class="modal-footer pt-0 gap-3 flex-nowrap"><button type="button" class="t-btn t-btn--primary t-btn--block" id="tpDeleteFileConfirm">حذف</button><button
+            type="button" class="t-btn t-btn--secondary t-btn--block" data-bs-dismiss="modal">إلغاء</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Row markup used by js/tenders-pricing.js. [data-f] = text slot, [data-act] = action -->
+  <template id="tpRequestTpl">
+    <a class="chat-item d-flex align-items-center gap-12 w-100 text-decoration-none" href="#">
+      <div class="w-100 text-start min-w-0">
+        <div class="d-flex align-items-center justify-content-between gap-2 mb-1">
+          <span class="ticket-id text-truncate fz-14 black-text" data-f="name"></span>
+          <span class="sm-ele fz-10 bordered-8 text-nowrap" data-badge></span>
+        </div>
+        <div class="fz-10 text-gray chat-preview text-truncate" data-f="date"></div>
+      </div>
+    </a>
+  </template>
+  <template id="tpFileTpl">
+    <tr>
+      <td data-label="اسم الملف"><span class="black-text fw-medium" data-f="kind"></span></td>
+      <td data-label="الملف"><div class="d-flex align-items-center gap-2"><span class="sm-logo"><img src="images/document-normal.svg" alt=""></span><span class="fz-12 black-text tp-file-name" dir="auto" data-f="name"></span></div></td>
+      <td data-label="نوع الملف"><span class="fz-12 text-gray" data-f="type"></span></td>
+      <td data-label="الحجم"><span class="fz-12 black-text text-nowrap" dir="ltr" data-f="size"></span></td>
+      <td data-label="الحالة"><span class="sm-ele fz-10 bordered-8 text-nowrap" data-badge></span></td>
+      <td data-label="الإجراءات"><div class="d-flex justify-content-center gap-2"><button type="button" class="icon-container gray-outline-btn" data-act="download" aria-label="تنزيل"><img src="images/document-download.svg" alt=""></button><button type="button" class="icon-container gray-outline-btn" data-act="delete" aria-label="حذف"><img src="images/trash.svg" alt=""></button></div></td>
+    </tr>
+  </template>
+  <template id="tpItemTpl">
+    <tr>
+      <td data-label="رقم البند"><span class="ff-onest fw-medium black-text" data-f="num"></span></td>
+      <td data-label="اسم البند"><span class="black-text fw-medium d-block" data-f="name"></span><span class="sm-ele fz-10 bordered-8 text-nowrap badge-reviewed mt-2 d-inline-block" data-f="dup"></span></td>
+      <td data-label="المواصفات"><span class="text-gray fz-12 ellipse-text" data-f="desc"></span></td>
+      <td data-label="الوحدة" data-f="unit"></td>
+      <td data-label="الكمية"><span class="ff-onest fw-medium black-text" data-f="qty"></span></td>
+      <td data-label="الإجراءات"><div class="d-flex justify-content-center gap-12"><button type="button" class="icon-container gray-outline-btn" data-act="edit" aria-label="تعديل"><img src="images/edit-pen.svg" alt=""></button><button type="button" class="icon-container gray-outline-btn" data-act="copy" aria-label="نسخ"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="flex-shrink-0"><path d="M16 12.900v4.200c0 3.500-1.400 4.900-4.900 4.900H6.900C3.400 22 2 20.600 2 17.100v-4.200C2 9.400 3.400 8 6.900 8h4.200c3.500 0 4.900 1.400 4.900 4.900Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.45" d="M22 6.900v4.200c0 3.500-1.400 4.900-4.900 4.900H16v-3.100C16 9.400 14.600 8 11.100 8H8V6.900C8 3.400 9.400 2 12.900 2h4.200C20.600 2 22 3.400 22 6.900Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></button><button type="button" class="icon-container gray-outline-btn" data-act="delete" aria-label="حذف"><img src="images/trash.svg" alt=""></button></div></td>
+    </tr>
+  </template>
+  <template id="tpResultTpl">
+    <tr>
+      <td data-label="البند"><span class="black-text fw-medium d-block" data-f="name"></span><p class="fz-11 red-colored mb-0 mt-1" data-f="reason"></p></td>
+      <td data-label="الكمية"><span class="ff-onest" data-f="qty"></span></td>
+      <td class="ff-onest fz-12" data-label="أقل سعر" data-f="low"></td>
+      <td class="ff-onest fz-12" data-label="متوسط السعر" data-f="avg"></td>
+      <td class="ff-onest fz-12" data-label="أعلى سعر" data-f="high"></td>
+      <td data-label="المصادر"><button type="button" class="t-btn t-btn--secondary t-btn--sm" data-act="sources"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="flex-shrink-0"><path d="M10 14.500a4.500 4.500 0 0 0 6.400 0l3.100-3.100a4.500 4.500 0 0 0-6.400-6.400l-1 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /><path opacity="0.45" d="M14 9.500a4.500 4.500 0 0 0-6.400 0l-3.100 3.100a4.500 4.500 0 0 0 6.400 6.400l1-1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg> <span data-f="sources"></span></button><span class="fz-12 text-gray" data-f="nosources"></span></td>
+      <td data-label="الحالة"><span class="sm-ele fz-10 bordered-8 text-nowrap" data-badge></span></td>
+      <td class="text-center" data-label="إجراءات"><button type="button" class="t-btn t-btn--secondary t-btn--sm" data-act="price" data-f="action"></button></td>
+    </tr>
+  </template>
+  <template id="tpSummaryTpl">
+    <tr>
+      <td data-label="البند"><span class="black-text fw-medium" data-f="name"></span></td>
+      <td data-label="الكمية"><span class="ff-onest" data-f="qty"></span></td>
+      <td class="ff-onest fz-12" data-label="سعر الوحدة" data-f="unitPrice"></td>
+      <td class="ff-onest fz-12" data-label="الإجمالي قبل الضريبة" data-f="total"></td>
+      <td data-label="الحالة"><span class="sm-ele fz-10 bordered-8 text-nowrap" data-badge></span></td>
+    </tr>
+  </template>
+  <template id="tpSourceTpl">
+    <li class="tp-source-row">
+      <div class="d-flex justify-content-between align-items-center gap-3">
+        <span class="fz-14 black-text" data-f="name"></span>
+        <span class="fz-12 text-gray text-nowrap" data-f="price"></span>
+      </div>
+      <p class="fz-12 text-gray mb-0 mt-1" data-f="link"></p>
+      <p class="fz-12 red-colored mb-0 mt-1" data-f="scope"></p>
+    </li>
+  </template>
+  <template id="tpJobTpl">
+    <li class="tp-source-row d-flex align-items-center gap-3 flex-wrap"><span class="fz-14 black-text" data-f="type"></span><span class="sm-ele fz-10 bordered-8 text-nowrap" data-badge></span><span class="fz-12 text-gray" data-f="date"></span></li>
+  </template>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/feedback.js"></script>
   <script src="js/flow-history-sidebar.js" defer></script>
   <script src="js/main.js" defer></script>
-  <script src="js/tenders-pricing-manual.js" defer></script>
+  <script src="js/tenders-pricing.js" defer></script>
+  <!-- Preview only: shows every state without a backend. Remove in production. -->
+  <script src="js/states-preview.js" defer></script>
 </body>
 
 </html>

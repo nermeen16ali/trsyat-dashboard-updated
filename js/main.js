@@ -744,7 +744,7 @@ if (document.querySelector('.sort-icon')) {
 
 // Video Guide Popup Logic
 document.addEventListener("click", (e) => {
-  const videoBtn = e.target.closest("button.outline-primary-gray.bordered-40");
+  const videoBtn = e.target.closest("button[data-video-help]");
   if (!videoBtn) return;
 
   e.preventDefault();
@@ -863,3 +863,24 @@ document.addEventListener("click", (e) => {
   });
 })();
 
+// Phones: tab bars and section links scroll sideways, so bring the active one into view.
+(function () {
+  function reveal(el) {
+    let box = el.parentElement;
+    while (box && box !== document.body) {
+      if (box.scrollWidth > box.clientWidth + 1 && /(auto|scroll)/.test(getComputedStyle(box).overflowX)) break;
+      box = box.parentElement;
+    }
+    if (!box || box === document.body) return;
+    const a = el.getBoundingClientRect();
+    const b = box.getBoundingClientRect();
+    if (a.left >= b.left && a.right <= b.right) return;
+    box.scrollBy({ left: a.left + a.width / 2 - (b.left + b.width / 2), behavior: "instant" });
+  }
+  const run = () => {
+    if (window.innerWidth >= 992) return;
+    document.querySelectorAll(".ia-local-link.active, .sub-nav-tabs .nav-link.active, [data-bs-toggle='tab'].active, [data-bs-toggle='pill'].active, .kanban-header.active").forEach(reveal);
+  };
+  window.addEventListener("load", () => setTimeout(run, 60));
+  document.addEventListener("shown.bs.tab", (e) => { if (window.innerWidth < 992) reveal(e.target); });
+})();
